@@ -1,48 +1,29 @@
-import { convertValuesToUnit, parseNetworkTotals } from "./metrics.js";
-
-export function buildNetworkSample(contents, options) {
-  const {
-    pattern,
-    unit,
-    unitMeasure,
-    scaleBase = "decimal",
-    previousTotals,
-    previousIdle,
-    currentIdle,
-  } = options;
-  const totals = parseNetworkTotals(contents, pattern);
-  const delta = (currentIdle - (previousIdle || currentIdle)) / 1000;
-  const factor = unit === "bits" ? 8 : 1;
-  let values = [0, 0];
-  let displayUnit = unit === "bits" ? "b" : "B";
-
-  if (delta > 0) {
-    values = totals.map((total, index) => {
-      const previousValue = previousTotals[index] || 0;
-      const deltaCounter = total - previousValue;
-
-      // Counter resets can happen after link/interface resets.
-      if (deltaCounter <= 0) {
-        return 0;
-      }
-
-      return (deltaCounter * factor) / delta;
-    });
-
-    const converted = convertValuesToUnit(
-      values,
-      unitMeasure,
-      unit === "bits",
-      scaleBase
-    );
-    values = converted.values;
-    displayUnit = converted.unit;
-  }
-
-  return {
-    totals,
-    values,
-    unit: displayUnit,
-    idle: currentIdle,
-  };
+// Group interfaces by name prefix. Each pair holds received bytes followed by sent bytes.
+export function parseNetworkTotals(contents) {
+    const eth = [0, 0];
+    const wlan = [0, 0];
+    for (const line of new TextDecoder().decode(contents).split('\n')) {
+        const [name, data] = line.trim().split(':');
+        if (!data) {
+            continue;
+        }
+        let totals;
+        if (/^(eth[0-9]+|en[a-z0-9]*)$/.test(name)) {
+            totals = eth;
+        } else if (/^(wlan[0-9]+|wl[a-z0-9]*)$/.test(name)) {
+            totals = wlan;
+        } else {
+            continue;
+        }
+        // In /proc/net/dev, each direction starts with a byte counter followed by seven fields.
+        const fields = data.trim().split(/\s+/);
+        const rx = Number(fields[0]);
+        const tx = Number(fields[8]);
+        if (!Number.isFinite(rx) || !Number.isFinite(tx)) {
+            continue;
+        }
+        totals[0] += rx;
+        totals[1] += tx;
+    }
+    return {eth, wlan};
 }

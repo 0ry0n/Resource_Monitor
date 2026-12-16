@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Support and troubleshooting
-    url: https://github.com/0ry0n/Resource_Monitor/blob/develop/SUPPORT.md
-    about: Read the troubleshooting guide before reporting a problem.
+    url: https://github.com/0ry0n/Resource_Monitor/blob/HEAD/SUPPORT.md
+    about: Troubleshoot the extension and collect information for a bug report.
+  - name: Report a security issue privately
+    url: https://github.com/0ry0n/Resource_Monitor/blob/HEAD/SECURITY.md
+    about: Contact the maintainer about a vulnerability.

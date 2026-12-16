@@ -1,47 +1,26 @@
-import { convertValueToUnit, parseMemoryValue } from "./metrics.js";
+import {convertValueToUnit} from './metrics.js';
 
-const LINUX_KIB_TO_DECIMAL_KB = 1024 / 1000;
+// For RAM, MemAvailable includes memory the kernel can reclaim from caches.
+export function parseMeminfo(contents) {
+    const values = {};
+    for (const line of new TextDecoder().decode(contents).split('\n')) {
+        const match = line.match(/^(MemTotal|MemAvailable|SwapTotal|SwapFree):\s+(\d+)/);
+        if (match) {
+            values[match[1]] = Number(match[2]);
+        }
+    }
+    return values;
+}
 
-export function buildMemoryDisplay(contents, options) {
-  const {
-    totalKey,
-    availableKey,
-    monitor,
-    unitType,
-    unitMeasure,
-    scaleBase = "decimal",
-  } = options;
-  const { total, available, used } = parseMemoryValue(
-    contents,
-    totalKey,
-    availableKey
-  );
+export function buildMemoryDisplay(total, available, options, scaleBase) {
+    const amount = options.monitor === 'free' ? available : total - available;
+    if (options.unitType === 'perc') {
+        const value = total > 0 ? (100 * amount) / total : 0;
+        return {value, unit: '%'};
+    }
 
-  let value = monitor === "free" ? available : used;
-  let unit = scaleBase === "binary" ? "KiB" : "KB";
-
-  if (unitType === "perc") {
-    value = total > 0 ? (100 * value) / total : 0;
-    unit = "%";
-  } else {
-    // /proc/meminfo reports values in KiB.
-    // Convert to decimal KB only when decimal scale is selected.
-    const normalizedValue =
-      scaleBase === "binary" ? value : value * LINUX_KIB_TO_DECIMAL_KB;
-    [value, unit] = convertValueToUnit(
-      normalizedValue,
-      unitMeasure,
-      false,
-      scaleBase
-    );
-  }
-
-  return {
-    total,
-    available,
-    used,
-    value,
-    unit,
-    isPercent: unitType === "perc",
-  };
+    // /proc/meminfo always reports KiB.
+    const base = scaleBase === 'binary' ? amount : (amount * 1024) / 1000;
+    const [value, unit] = convertValueToUnit(base, options.unitMeasure, false, scaleBase);
+    return {value, unit};
 }

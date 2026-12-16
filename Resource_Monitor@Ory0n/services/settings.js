@@ -1,273 +1,158 @@
+import {readColorRules} from '../runtime/metrics.js';
 import {
-  getFormattingKeys,
-  readIndicatorFormattingSettings,
-} from "../indicatorFormatting.js";
+    parseSettingsArray,
+    parseGpuEntry,
+    parseThermalCpuEntry,
+    parseThermalGpuEntry,
+} from '../common.js';
 
-export function initializeSettings(indicator, keys) {
-  indicator._refreshTime = indicator._settings.get_int(keys.REFRESH_TIME);
-  indicator._dataScaleBase = indicator._settings.get_string(keys.DATA_SCALE_BASE);
-  indicator._leftClickStatus = indicator._settings.get_string(keys.LEFT_CLICK_STATUS);
-  indicator._rightClickStatus = indicator._settings.get_boolean(keys.RIGHT_CLICK_STATUS);
-  indicator._indicatorFormatting = readIndicatorFormattingSettings(
-    indicator._settings
-  );
-
-  indicator._iconsStatus = indicator._settings.get_boolean(keys.ICONS_STATUS);
-  indicator._iconsPosition = indicator._settings.get_string(keys.ICONS_POSITION);
-  indicator._secondarySeparatorStyle = indicator._settings.get_string(
-    keys.SECONDARY_SEPARATOR_STYLE
-  );
-  indicator._itemsPosition = indicator._settings.get_strv(keys.ITEMS_POSITION);
-
-  indicator._cpuStatus = indicator._settings.get_boolean(keys.CPU_STATUS);
-  indicator._cpuWidth = indicator._settings.get_int(keys.CPU_WIDTH);
-  indicator._cpuColors = indicator._settings.get_strv(keys.CPU_COLORS);
-  indicator._cpuFrequencyStatus = indicator._settings.get_boolean(
-    keys.CPU_FREQUENCY_STATUS
-  );
-  indicator._cpuFrequencyWidth =
-    indicator._settings.get_int(keys.CPU_FREQUENCY_WIDTH);
-  indicator._cpuFrequencyColors = indicator._settings.get_strv(
-    keys.CPU_FREQUENCY_COLORS
-  );
-  indicator._cpuFrequencyUnitMeasure = indicator._settings.get_string(
-    keys.CPU_FREQUENCY_UNIT_MEASURE
-  );
-  indicator._cpuLoadAverageStatus = indicator._settings.get_boolean(
-    keys.CPU_LOADAVERAGE_STATUS
-  );
-  indicator._cpuLoadAverageWidth =
-    indicator._settings.get_int(keys.CPU_LOADAVERAGE_WIDTH);
-  indicator._cpuLoadAverageColors = indicator._settings.get_strv(
-    keys.CPU_LOADAVERAGE_COLORS
-  );
-
-  indicator._ramStatus = indicator._settings.get_boolean(keys.RAM_STATUS);
-  indicator._ramWidth = indicator._settings.get_int(keys.RAM_WIDTH);
-  indicator._ramColors = indicator._settings.get_strv(keys.RAM_COLORS);
-  indicator._ramUnitType = indicator._settings.get_string(keys.RAM_UNIT);
-  indicator._ramUnitMeasure = indicator._settings.get_string(keys.RAM_UNIT_MEASURE);
-  indicator._ramMonitor = indicator._settings.get_string(keys.RAM_MONITOR);
-  indicator._ramAlert = indicator._settings.get_boolean(keys.RAM_ALERT);
-  indicator._ramAlertThreshold = indicator._settings.get_int(
-    keys.RAM_ALERT_THRESHOLD
-  );
-
-  indicator._swapStatus = indicator._settings.get_boolean(keys.SWAP_STATUS);
-  indicator._swapWidth = indicator._settings.get_int(keys.SWAP_WIDTH);
-  indicator._swapColors = indicator._settings.get_strv(keys.SWAP_COLORS);
-  indicator._swapUnitType = indicator._settings.get_string(keys.SWAP_UNIT);
-  indicator._swapUnitMeasure = indicator._settings.get_string(keys.SWAP_UNIT_MEASURE);
-  indicator._swapMonitor = indicator._settings.get_string(keys.SWAP_MONITOR);
-  indicator._swapAlert = indicator._settings.get_boolean(keys.SWAP_ALERT);
-  indicator._swapAlertThreshold = indicator._settings.get_int(
-    keys.SWAP_ALERT_THRESHOLD
-  );
-
-  indicator._diskShowDeviceName = indicator._settings.get_boolean(
-    keys.DISK_SHOW_DEVICE_NAME
-  );
-  indicator._diskStatsStatus = indicator._settings.get_boolean(keys.DISK_STATS_STATUS);
-  indicator._diskStatsWidth =
-    indicator._settings.get_int(keys.DISK_STATS_WIDTH);
-  indicator._diskStatsColors = indicator._settings.get_strv(keys.DISK_STATS_COLORS);
-  indicator._diskStatsMode = indicator._settings.get_string(keys.DISK_STATS_MODE);
-  indicator._diskStatsUnitMeasure = indicator._settings.get_string(
-    keys.DISK_STATS_UNIT_MEASURE
-  );
-  indicator._diskSpaceStatus = indicator._settings.get_boolean(keys.DISK_SPACE_STATUS);
-  indicator._diskSpaceWidth =
-    indicator._settings.get_int(keys.DISK_SPACE_WIDTH);
-  indicator._diskSpaceColors = indicator._settings.get_strv(keys.DISK_SPACE_COLORS);
-  indicator._diskSpaceUnitType = indicator._settings.get_string(keys.DISK_SPACE_UNIT);
-  indicator._diskSpaceUnitMeasure = indicator._settings.get_string(
-    keys.DISK_SPACE_UNIT_MEASURE
-  );
-  indicator._diskSpaceMonitor = indicator._settings.get_string(
-    keys.DISK_SPACE_MONITOR
-  );
-  indicator._diskDevices = indicator._parseSettingsArray(
-    keys.DISK_DEVICES_LIST,
-    keys.parseDiskEntry
-  );
-
-  indicator._netAutoHideStatus = indicator._settings.get_boolean(
-    keys.NET_AUTO_HIDE_STATUS
-  );
-  indicator._netUnit = indicator._settings.get_string(keys.NET_UNIT);
-  indicator._netUnitMeasure = indicator._settings.get_string(keys.NET_UNIT_MEASURE);
-  indicator._netEthStatus = indicator._settings.get_boolean(keys.NET_ETH_STATUS);
-  indicator._netEthWidth =
-    indicator._settings.get_int(keys.NET_ETH_WIDTH);
-  indicator._netEthColors = indicator._settings.get_strv(keys.NET_ETH_COLORS);
-  indicator._netWlanStatus = indicator._settings.get_boolean(keys.NET_WLAN_STATUS);
-  indicator._netWlanWidth =
-    indicator._settings.get_int(keys.NET_WLAN_WIDTH);
-  indicator._netWlanColors = indicator._settings.get_strv(keys.NET_WLAN_COLORS);
-
-  indicator._thermalTemperatureUnit = indicator._settings.get_string(
-    keys.THERMAL_TEMPERATURE_UNIT
-  );
-  indicator._thermalCpuTemperatureStatus = indicator._settings.get_boolean(
-    keys.THERMAL_CPU_TEMPERATURE_STATUS
-  );
-  indicator._thermalCpuTemperatureWidth =
-    indicator._settings.get_int(keys.THERMAL_CPU_TEMPERATURE_WIDTH);
-  indicator._thermalCpuColors = indicator._settings.get_strv(keys.THERMAL_CPU_COLORS);
-  indicator._thermalCpuTemperatureDevices = indicator._parseSettingsArray(
-    keys.THERMAL_CPU_TEMPERATURE_DEVICES_LIST,
-    keys.parseThermalCpuEntry
-  );
-  indicator._thermalGpuTemperatureStatus = indicator._settings.get_boolean(
-    keys.THERMAL_GPU_TEMPERATURE_STATUS
-  );
-  indicator._thermalGpuTemperatureWidth =
-    indicator._settings.get_int(keys.THERMAL_GPU_TEMPERATURE_WIDTH);
-  indicator._thermalGpuColors = indicator._settings.get_strv(keys.THERMAL_GPU_COLORS);
-  indicator._thermalGpuTemperatureDevices = indicator._parseSettingsArray(
-    keys.THERMAL_GPU_TEMPERATURE_DEVICES_LIST,
-    keys.parseThermalGpuEntry
-  );
-
-  indicator._gpuStatus = indicator._settings.get_boolean(keys.GPU_STATUS);
-  indicator._gpuWidth = indicator._settings.get_int(keys.GPU_WIDTH);
-  indicator._gpuColors = indicator._settings.get_strv(keys.GPU_COLORS);
-  indicator._gpuMemoryColors = indicator._settings.get_strv(keys.GPU_MEMORY_COLORS);
-  indicator._gpuMemoryUnitType = indicator._settings.get_string(keys.GPU_MEMORY_UNIT);
-  indicator._gpuMemoryUnitMeasure = indicator._settings.get_string(
-    keys.GPU_MEMORY_UNIT_MEASURE
-  );
-  indicator._gpuMemoryMonitor = indicator._settings.get_string(
-    keys.GPU_MEMORY_MONITOR
-  );
-  indicator._gpuDisplayDeviceName = indicator._settings.get_boolean(
-    keys.GPU_DISPLAY_DEVICE_NAME
-  );
-  indicator._gpuDevices = indicator._parseSettingsArray(
-    keys.GPU_DEVICES_LIST,
-    keys.parseGpuEntry
-  );
+function memorySettings(settings, id) {
+    return {
+        enabled: settings.get_boolean(id + 'status'),
+        colors: readColorRules(settings.get_strv(id + 'colors')),
+        unitType: settings.get_string(id + 'unit'),
+        unitMeasure: settings.get_string(id + 'unitmeasure'),
+        monitor: settings.get_string(id + 'monitor'),
+        alert: settings.get_boolean(id + 'alert'),
+        threshold: settings.get_int(id + 'alertthreshold'),
+    };
 }
 
-export function connectSettingsSignals(indicator, keys) {
-  const signalMap = [
-    [keys.REFRESH_TIME, "_refreshTimeChanged"],
-    [keys.DATA_SCALE_BASE, "_dataScaleBaseChanged"],
-    [keys.LEFT_CLICK_STATUS, "_leftClickStatusChanged"],
-    [keys.RIGHT_CLICK_STATUS, "_rightClickStatusChanged"],
-    [keys.ICONS_STATUS, "_iconsStatusChanged"],
-    [keys.ICONS_POSITION, "_iconsPositionChanged"],
-    [keys.SECONDARY_SEPARATOR_STYLE, "_secondarySeparatorStyleChanged"],
-    [keys.ITEMS_POSITION, "_itemsPositionChanged"],
-    [keys.CPU_STATUS, "_cpuStatusChanged"],
-    [keys.CPU_WIDTH, "_cpuWidthChanged"],
-    [keys.CPU_COLORS, "_cpuColorsChanged"],
-    [keys.CPU_FREQUENCY_STATUS, "_cpuFrequencyStatusChanged"],
-    [keys.CPU_FREQUENCY_WIDTH, "_cpuFrequencyWidthChanged"],
-    [keys.CPU_FREQUENCY_COLORS, "_cpuFrequencyColorsChanged"],
-    [keys.CPU_FREQUENCY_UNIT_MEASURE, "_cpuFrequencyUnitMeasureChanged"],
-    [keys.CPU_LOADAVERAGE_STATUS, "_cpuLoadAverageStatusChanged"],
-    [keys.CPU_LOADAVERAGE_WIDTH, "_cpuLoadAverageWidthChanged"],
-    [keys.CPU_LOADAVERAGE_COLORS, "_cpuLoadAverageColorsChanged"],
-    [keys.RAM_STATUS, "_ramStatusChanged"],
-    [keys.RAM_WIDTH, "_ramWidthChanged"],
-    [keys.RAM_COLORS, "_ramColorsChanged"],
-    [keys.RAM_UNIT, "_ramUnitTypeChanged"],
-    [keys.RAM_UNIT_MEASURE, "_ramUnitMeasureChanged"],
-    [keys.RAM_MONITOR, "_ramMonitorChanged"],
-    [keys.RAM_ALERT, "_ramAlertChanged"],
-    [keys.RAM_ALERT_THRESHOLD, "_ramAlertThresholdChanged"],
-    [keys.SWAP_STATUS, "_swapStatusChanged"],
-    [keys.SWAP_WIDTH, "_swapWidthChanged"],
-    [keys.SWAP_COLORS, "_swapColorsChanged"],
-    [keys.SWAP_UNIT, "_swapUnitTypeChanged"],
-    [keys.SWAP_UNIT_MEASURE, "_swapUnitMeasureChanged"],
-    [keys.SWAP_MONITOR, "_swapMonitorChanged"],
-    [keys.SWAP_ALERT, "_swapAlertChanged"],
-    [keys.SWAP_ALERT_THRESHOLD, "_swapAlertThresholdChanged"],
-    [keys.DISK_SHOW_DEVICE_NAME, "_diskShowDeviceNameChanged"],
-    [keys.DISK_STATS_STATUS, "_diskStatsStatusChanged"],
-    [keys.DISK_STATS_WIDTH, "_diskStatsWidthChanged"],
-    [keys.DISK_STATS_COLORS, "_diskStatsColorsChanged"],
-    [keys.DISK_STATS_MODE, "_diskStatsModeChanged"],
-    [keys.DISK_STATS_UNIT_MEASURE, "_diskStatsUnitMeasureChanged"],
-    [keys.DISK_SPACE_STATUS, "_diskSpaceStatusChanged"],
-    [keys.DISK_SPACE_WIDTH, "_diskSpaceWidthChanged"],
-    [keys.DISK_SPACE_COLORS, "_diskSpaceColorsChanged"],
-    [keys.DISK_SPACE_UNIT, "_diskSpaceUnitTypeChanged"],
-    [keys.DISK_SPACE_UNIT_MEASURE, "_diskSpaceUnitMeasureChanged"],
-    [keys.DISK_SPACE_MONITOR, "_diskSpaceMonitorChanged"],
-    [keys.DISK_DEVICES_LIST, "_diskDevicesListChanged"],
-    [keys.NET_AUTO_HIDE_STATUS, "_netAutoHideStatusChanged"],
-    [keys.NET_UNIT, "_netUnitChanged"],
-    [keys.NET_UNIT_MEASURE, "_netUnitMeasureChanged"],
-    [keys.NET_ETH_STATUS, "_netEthStatusChanged"],
-    [keys.NET_ETH_WIDTH, "_netEthWidthChanged"],
-    [keys.NET_ETH_COLORS, "_netEthColorsChanged"],
-    [keys.NET_WLAN_STATUS, "_netWlanStatusChanged"],
-    [keys.NET_WLAN_WIDTH, "_netWlanWidthChanged"],
-    [keys.NET_WLAN_COLORS, "_netWlanColorsChanged"],
-    [keys.THERMAL_TEMPERATURE_UNIT, "_thermalTemperatureUnitChanged"],
-    [keys.THERMAL_CPU_TEMPERATURE_STATUS, "_thermalCpuTemperatureStatusChanged"],
-    [keys.THERMAL_CPU_TEMPERATURE_WIDTH, "_thermalCpuTemperatureWidthChanged"],
-    [keys.THERMAL_CPU_COLORS, "_thermalCpuColorsChanged"],
-    [keys.THERMAL_CPU_TEMPERATURE_DEVICES_LIST, "_thermalCpuTemperatureDevicesListChanged"],
-    [keys.THERMAL_GPU_TEMPERATURE_STATUS, "_thermalGpuTemperatureStatusChanged"],
-    [keys.THERMAL_GPU_TEMPERATURE_WIDTH, "_thermalGpuTemperatureWidthChanged"],
-    [keys.THERMAL_GPU_COLORS, "_thermalGpuColorsChanged"],
-    [keys.THERMAL_GPU_TEMPERATURE_DEVICES_LIST, "_thermalGpuTemperatureDevicesListChanged"],
-    [keys.GPU_STATUS, "_gpuStatusChanged"],
-    [keys.GPU_WIDTH, "_gpuWidthChanged"],
-    [keys.GPU_COLORS, "_gpuColorsChanged"],
-    [keys.GPU_MEMORY_COLORS, "_gpuMemoryColorsChanged"],
-    [keys.GPU_MEMORY_UNIT, "_gpuMemoryUnitTypeChanged"],
-    [keys.GPU_MEMORY_UNIT_MEASURE, "_gpuMemoryUnitMeasureChanged"],
-    [keys.GPU_MEMORY_MONITOR, "_gpuMemoryMonitorChanged"],
-    [keys.GPU_DISPLAY_DEVICE_NAME, "_gpuDisplayDeviceNameChanged"],
-    [keys.GPU_DEVICES_LIST, "_gpuDevicesListChanged"],
-  ];
+// Load all groups at startup, then reload only the group owning the changed key.
+export function readDisplaySettings(indicator, key = null) {
+    const settings = indicator._settings;
+    if (!key || key === 'datascalebase') {
+        indicator._dataScaleBase = settings.get_string('datascalebase');
+    }
+    if (!key || key.startsWith('cpu')) {
+        indicator._cpuStatus = settings.get_boolean('cpustatus');
+        indicator._cpuColors = readColorRules(settings.get_strv('cpucolors'));
+        indicator._cpuFrequencyStatus = settings.get_boolean('cpufrequencystatus');
+        indicator._cpuFrequencyColors = readColorRules(settings.get_strv('cpufrequencycolors'));
+        indicator._cpuFrequencyUnitMeasure = settings.get_string('cpufrequencyunitmeasure');
+        indicator._cpuLoadAverageStatus = settings.get_boolean('cpuloadaveragestatus');
+        indicator._cpuLoadAverageColors = readColorRules(settings.get_strv('cpuloadaveragecolors'));
+    }
+    if (!key || key.startsWith('ram')) {
+        indicator._ram = memorySettings(settings, 'ram');
+    }
+    if (!key || key.startsWith('swap')) {
+        indicator._swap = memorySettings(settings, 'swap');
+    }
+    if (!key || key.startsWith('disk')) {
+        indicator._diskStatsStatus = settings.get_boolean('diskstatsstatus');
+        indicator._diskStatsColors = readColorRules(settings.get_strv('diskstatscolors'));
+        indicator._diskStatsMode = settings.get_string('diskstatsmode');
+        indicator._diskStatsUnitMeasure = settings.get_string('diskstatsunitmeasure');
+        indicator._diskSpaceStatus = settings.get_boolean('diskspacestatus');
+        indicator._diskSpaceColors = readColorRules(settings.get_strv('diskspacecolors'));
+        indicator._diskSpaceUnitType = settings.get_string('diskspaceunit');
+        indicator._diskSpaceUnitMeasure = settings.get_string('diskspaceunitmeasure');
+        indicator._diskSpaceMonitor = settings.get_string('diskspacemonitor');
+    }
+    if (!key || key.startsWith('net')) {
+        indicator._netAutoHideStatus = settings.get_boolean('netautohidestatus');
+        indicator._netUnit = settings.get_string('netunit');
+        indicator._netUnitMeasure = settings.get_string('netunitmeasure');
+        indicator._netEthStatus = settings.get_boolean('netethstatus');
+        indicator._netEthColors = readColorRules(settings.get_strv('netethcolors'));
+        indicator._netWlanStatus = settings.get_boolean('netwlanstatus');
+        indicator._netWlanColors = readColorRules(settings.get_strv('netwlancolors'));
+    }
+    if (!key || key.startsWith('thermal')) {
+        indicator._thermalTemperatureUnit = settings.get_string('thermaltemperatureunit');
+        indicator._thermalCpuTemperatureStatus = settings.get_boolean(
+            'thermalcputemperaturestatus'
+        );
+        indicator._thermalCpuColors = readColorRules(settings.get_strv('thermalcpucolors'));
+        indicator._thermalGpuColors = readColorRules(settings.get_strv('thermalgpucolors'));
+    }
+    if (!key || key.startsWith('gpu')) {
+        indicator._gpuColors = readColorRules(settings.get_strv('gpucolors'));
+        indicator._gpuMemoryColors = readColorRules(settings.get_strv('gpumemorycolors'));
+        indicator._gpuMemoryUnitType = settings.get_string('gpumemoryunit');
+        indicator._gpuMemoryUnitMeasure = settings.get_string('gpumemoryunitmeasure');
+        indicator._gpuMemoryMonitor = settings.get_string('gpumemorymonitor');
+    }
+}
 
-  getFormattingKeys().forEach((key) => {
-    signalMap.push([key, "_indicatorFormattingChanged"]);
-  });
-
-  signalMap.forEach(([key, handlerName]) => {
-    indicator._handlerIds[indicator._handlerIdsCount++] = indicator._settings.connect(
-      `changed::${key}`,
-      indicator[handlerName].bind(indicator)
+// hwmon numbers may change after a reboot. Only read paths found on this machine.
+export function selectedCpuSensors(settings, sensors) {
+    const entries = parseSettingsArray(
+        settings,
+        'thermalcputemperaturedeviceslist',
+        parseThermalCpuEntry
     );
-  });
+    const paths = new Set();
+    for (const entry of entries) {
+        if (!entry.monitor) {
+            continue;
+        }
+        const sensor =
+            sensors.find(s => s.name === entry.name && s.device === entry.path) ??
+            sensors.find(s => s.name === entry.name) ??
+            sensors.find(s => s.device === entry.path);
+        if (sensor) {
+            paths.add(sensor.device);
+        }
+    }
+    return [...paths];
 }
 
-export function refreshGui(indicator) {
-  indicator._rightClickStatusChanged();
-  indicator._iconsStatusChanged();
-  indicator._secondarySeparatorStyleChanged();
-  indicator._cpuStatusChanged();
-  indicator._cpuWidthChanged();
-  indicator._cpuFrequencyStatusChanged();
-  indicator._cpuFrequencyWidthChanged();
-  indicator._cpuLoadAverageStatusChanged();
-  indicator._cpuLoadAverageWidthChanged();
-  indicator._ramStatusChanged();
-  indicator._ramWidthChanged();
-  indicator._swapStatusChanged();
-  indicator._swapWidthChanged();
-  indicator._diskStatsStatusChanged();
-  indicator._diskStatsWidthChanged();
-  indicator._diskStatsModeChanged();
-  indicator._diskSpaceStatusChanged();
-  indicator._diskSpaceWidthChanged();
-  indicator._diskDevicesListChanged();
-  indicator._netEthStatusChanged();
-  indicator._netEthWidthChanged();
-  indicator._netWlanStatusChanged();
-  indicator._netWlanWidthChanged();
-  indicator._thermalCpuTemperatureStatusChanged();
-  indicator._thermalCpuTemperatureWidthChanged();
-  indicator._thermalGpuTemperatureStatusChanged();
-  indicator._thermalGpuTemperatureWidthChanged();
-  indicator._gpuStatusChanged();
-  indicator._gpuWidthChanged();
-  indicator._gpuDevicesListChanged();
+// Merge both preferences pages by device ID so a temperature-only GPU also gets a row.
+export function selectedGpus(settings) {
+    const devices = new Map();
+    if (settings.get_boolean('gpustatus')) {
+        for (const gpu of parseSettingsArray(settings, 'gpudeviceslist', parseGpuEntry)) {
+            if (gpu.usage || gpu.memory) {
+                devices.set(gpu.device, gpu);
+            }
+        }
+    }
+    if (settings.get_boolean('thermalgputemperaturestatus')) {
+        for (const sensor of parseSettingsArray(
+            settings,
+            'thermalgputemperaturedeviceslist',
+            parseThermalGpuEntry
+        )) {
+            if (!sensor.monitor) {
+                continue;
+            }
+            const gpu = devices.get(sensor.device) ?? {
+                device: sensor.device,
+                displayName: sensor.name,
+            };
+            gpu.thermal = true;
+            devices.set(sensor.device, gpu);
+        }
+    }
+    return [...devices.values()];
+}
+
+export function readFormatting(settings) {
+    const formatting = {};
+    for (const id of [
+        'cpu',
+        'cpuFrequency',
+        'cpuLoadAverage',
+        'ram',
+        'swap',
+        'diskStats',
+        'diskSpace',
+        'netEth',
+        'netWlan',
+        'thermalCpu',
+        'thermalGpu',
+        'gpu',
+        'gpuMemory',
+    ]) {
+        // Formatting IDs use camel case in the panel and lowercase prefixes in GSettings.
+        const prefix = id.toLowerCase();
+        formatting[id] = {
+            decimals: settings.get_int(prefix + 'decimals'),
+            renderMode: settings.get_string(prefix + 'rendermode'),
+            renderStep: Math.max(1, settings.get_int(prefix + 'renderstep')),
+        };
+    }
+    return formatting;
 }

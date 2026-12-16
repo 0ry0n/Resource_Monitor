@@ -1,111 +1,57 @@
-import GObject from "gi://GObject";
+import Gio from 'gi://Gio';
+import GObject from 'gi://GObject';
 
-import {
-  serializeDiskEntry,
-  serializeGpuEntry,
-  serializeThermalCpuEntry,
-  serializeThermalGpuEntry,
-} from "../common.js";
+import {parseSettingsArray} from '../common.js';
 
-export const DiskElement = GObject.registerClass(
-  class DiskElement extends GObject.Object {
-    _init(displayName, device, stableId, mountPoint, stats, space) {
-      super._init();
-      this.device = device;
-      this.stableId = stableId ?? "";
-      this.mountPoint = mountPoint;
-      this.stats = stats;
-      this.space = space;
+const DeviceRow = GObject.registerClass(
+    class DeviceRow extends GObject.Object {
+        constructor(values, save) {
+            super();
+            Object.assign(this, values);
+            this._save = save;
+        }
 
-      this.setDisplayName(displayName);
+        edit(field, value) {
+            // Binding a recycled GTK cell can emit a change even without a user edit.
+            if (this[field] === value) {
+                return;
+            }
+            this[field] = value;
+            this._save(this);
+        }
     }
-
-    setDisplayName(displayName) {
-      if (displayName) {
-        this.displayName = displayName;
-      } else if (this.device.match(/(\/\w+)+/)) {
-        this.displayName = this.device.split("/").pop();
-      } else {
-        this.displayName = this.device;
-      }
-    }
-
-    getFormattedString() {
-      return serializeDiskEntry({
-        device: this.device,
-        stableId: this.stableId,
-        mountPoint: this.mountPoint,
-        stats: this.stats,
-        space: this.space,
-        displayName: this.displayName,
-      });
-    }
-  }
 );
 
-export const ThermalElement = GObject.registerClass(
-  class ThermalElement extends GObject.Object {
-    _init(device, name, monitor) {
-      super._init();
-      this.device = device;
-      this.name = name;
-      this.monitor = monitor;
+export class DeviceList {
+    constructor(settings, key, parse, serialize) {
+        this.model = new Gio.ListStore({item_type: DeviceRow});
+        this._settings = settings;
+        this._key = key;
+        this._serialize = serialize;
+        // Keep the exact serialized value as the lookup key, including any optional fields.
+        this.saved = parseSettingsArray(settings, key, raw => ({
+            ...parse(raw),
+            raw,
+        }));
     }
 
-    getFormattedString() {
-      return "";
+    append(values, previous) {
+        let original = previous?.raw;
+        const {_settings: settings, _key: key, _serialize: serialize} = this;
+        const row = new DeviceRow(values, item => {
+            // Only replace this device. The view can omit unmounted or disconnected devices.
+            const entries = settings.get_strv(key);
+            const index = entries.indexOf(original);
+            const updated = serialize(item);
+            if (index < 0) {
+                entries.push(updated);
+            } else {
+                entries[index] = updated;
+            }
+            settings.set_strv(key, entries);
+            // The next edit must match the entry written by this one.
+            original = updated;
+        });
+        this.model.append(row);
     }
-  }
-);
-
-export const ThermalCpuElement = GObject.registerClass(
-  class ThermalCpuElement extends ThermalElement {
-    getFormattedString() {
-      return serializeThermalCpuEntry({
-        name: this.name,
-        monitor: this.monitor,
-        path: this.device,
-      });
-    }
-  }
-);
-
-export const ThermalGpuElement = GObject.registerClass(
-  class ThermalGpuElement extends ThermalElement {
-    getFormattedString() {
-      return serializeThermalGpuEntry({
-        device: this.device,
-        name: this.name,
-        monitor: this.monitor,
-      });
-    }
-  }
-);
-
-export const GpuElement = GObject.registerClass(
-  class GpuElement extends GObject.Object {
-    _init(displayName, device, name, usage, memory) {
-      super._init();
-      this.device = device;
-      this.name = name;
-      this.usage = usage;
-      this.memory = memory;
-
-      this.setDisplayName(displayName);
-    }
-
-    setDisplayName(displayName) {
-      this.displayName = displayName || this.name;
-    }
-
-    getFormattedString() {
-      return serializeGpuEntry({
-        device: this.device,
-        name: this.name,
-        usage: this.usage,
-        memory: this.memory,
-        displayName: this.displayName,
-      });
-    }
-  }
-);
+}

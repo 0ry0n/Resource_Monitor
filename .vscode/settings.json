@@ -1,0 +1,12 @@
+{
+    "[javascript][css][json][jsonc]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+    },
+    "[makefile]": {
+        "editor.insertSpaces": false
+    },
+    "[yaml]": {
+        "editor.tabSize": 2
+    }
+}

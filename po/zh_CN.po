@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Resource_Monitor 30\n"
 "Report-Msgid-Bugs-To: https://github.com/0ry0n/Resource_Monitor/issues\n"
-"POT-Creation-Date: 2026-11-12 20:41+0100\n"
+"POT-Creation-Date: 2026-12-16 14:46+0000\n"
 "PO-Revision-Date: 2026-11-12 19:19+0100\n"
 "Last-Translator: Resource Monitor contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -15,1165 +15,1082 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: Resource_Monitor@Ory0n/extension.js:398
-msgid "Left-click runs the configured action"
-msgstr "左键点击将运行已配置的操作"
+#: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/global.js
+msgid "CPU"
+msgstr "处理器"
 
-#: Resource_Monitor@Ory0n/extension.js:428
-#: Resource_Monitor@Ory0n/extension.js:444
-msgid "Disabled"
-msgstr "已禁用"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "CPU Preferences"
+msgstr "CPU 首选项"
 
-#: Resource_Monitor@Ory0n/extension.js:443
-msgid "Open Preferences"
-msgstr "打开首选项"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Configure CPU usage, frequency, and load average indicators"
+msgstr "配置 CPU 使用率、频率和平均负载指示器"
 
-#: Resource_Monitor@Ory0n/extension.js:446
-msgid "Left-click"
-msgstr "左键点击"
+#: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Usage"
+msgstr "使用率"
 
-#: Resource_Monitor@Ory0n/extension.js:446
-msgid "Right-click"
-msgstr "右键点击"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Configure how CPU usage is shown in the panel"
+msgstr "配置 CPU 使用率在面板中的显示方式"
 
-#: Resource_Monitor@Ory0n/extension.js:748
-msgid "Could not run the configured action"
-msgstr "无法运行已配置的操作"
+#: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/disk.js
+#: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/memory.js
+#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Show in Panel"
+msgstr "在面板中显示"
 
-#: Resource_Monitor@Ory0n/prefs.js:393 Resource_Monitor@Ory0n/prefs.js:409
-#: Resource_Monitor@Ory0n/prefs.js:3175
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Show CPU usage in the panel"
+msgstr "在面板中显示 CPU 使用率"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/disk.js
+#: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/memory.js
+#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Reserved Width"
+msgstr "预留宽度"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Reserve a fixed amount of space for the CPU value"
+msgstr "为 CPU 数值预留固定空间"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Choose how many decimal places are shown for CPU usage"
+msgstr "选择 CPU 使用率显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Usage Colors"
+msgstr "使用率颜色"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Manage threshold colors for CPU usage"
+msgstr "管理 CPU 使用率的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Frequency"
+msgstr "频率"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Configure how CPU frequency is shown in the panel"
+msgstr "配置 CPU 频率在面板中的显示方式"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Show the current CPU frequency in the panel"
+msgstr "在面板中显示当前 CPU 频率"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Reserve a fixed amount of space for the frequency value"
+msgstr "为频率数值预留固定空间"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/disk.js
+#: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/memory.js
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Scale"
+msgstr "单位量级"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Choose how CPU frequency values are scaled"
+msgstr "选择 CPU 频率数值的量级单位"
+
+#: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/global.js
+#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/widgets.js
 msgid "Automatic"
 msgstr "自动"
 
-#: Resource_Monitor@Ory0n/prefs.js:394
+#: Resource_Monitor@Ory0n/prefs/cpu.js
 msgid "kHz"
 msgstr "kHz"
 
-#: Resource_Monitor@Ory0n/prefs.js:395
+#: Resource_Monitor@Ory0n/prefs/cpu.js
 msgid "MHz"
 msgstr "MHz"
 
-#: Resource_Monitor@Ory0n/prefs.js:396
+#: Resource_Monitor@Ory0n/prefs/cpu.js
 msgid "GHz"
 msgstr "GHz"
 
-#: Resource_Monitor@Ory0n/prefs.js:402
-msgid "Numeric"
-msgstr "数值"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Choose how many decimal places are shown for CPU frequency"
+msgstr "选择 CPU 频率显示的小数位数"
 
-#: Resource_Monitor@Ory0n/prefs.js:410 Resource_Monitor@Ory0n/prefs.js:3177
-msgid "Kilo"
-msgstr "千级（K）"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Frequency Colors"
+msgstr "频率颜色"
 
-#: Resource_Monitor@Ory0n/prefs.js:411 Resource_Monitor@Ory0n/prefs.js:3178
-msgid "Mega"
-msgstr "兆级（M）"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Manage threshold colors for CPU frequency"
+msgstr "管理 CPU 频率的阈值颜色"
 
-#: Resource_Monitor@Ory0n/prefs.js:412 Resource_Monitor@Ory0n/prefs.js:3179
-msgid "Giga"
-msgstr "吉级（G）"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Load Average"
+msgstr "平均负载"
 
-#: Resource_Monitor@Ory0n/prefs.js:413 Resource_Monitor@Ory0n/prefs.js:3180
-msgid "Tera"
-msgstr "太级（T）"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Configure how system load average is shown in the panel"
+msgstr "配置系统平均负载在面板中的显示方式"
 
-#: Resource_Monitor@Ory0n/prefs.js:419 Resource_Monitor@Ory0n/prefs.js:557
-msgid "SI (1000)"
-msgstr "SI (1000)"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Show the load average in the panel"
+msgstr "在面板中显示平均负载"
 
-#: Resource_Monitor@Ory0n/prefs.js:420 Resource_Monitor@Ory0n/prefs.js:557
-msgid "IEC (1024)"
-msgstr "IEC (1024)"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Reserve a fixed amount of space for the load average value"
+msgstr "为平均负载数值预留固定空间"
 
-#: Resource_Monitor@Ory0n/prefs.js:426
-msgid "Precise"
-msgstr "精确"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Choose how many decimal places are shown for load average"
+msgstr "选择平均负载显示的小数位数"
 
-#: Resource_Monitor@Ory0n/prefs.js:427
-msgid "Step"
-msgstr "步进"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Load Average Colors"
+msgstr "平均负载颜色"
 
-#: Resource_Monitor@Ory0n/prefs.js:433
-msgid "Dot"
-msgstr "圆点"
+#: Resource_Monitor@Ory0n/prefs/cpu.js
+msgid "Manage threshold colors for load average"
+msgstr "管理平均负载的阈值颜色"
 
-#: Resource_Monitor@Ory0n/prefs.js:434
-msgid "Slash"
-msgstr "斜杠"
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Disk"
+msgstr "磁盘"
 
-#: Resource_Monitor@Ory0n/prefs.js:435
-msgid "Square Brackets"
-msgstr "方括号"
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Disk Preferences"
+msgstr "磁盘首选项"
 
-#: Resource_Monitor@Ory0n/prefs.js:456
-msgid "Primary Panel Only"
-msgstr "仅主面板"
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Configure activity, space monitoring, and device selection"
+msgstr "配置磁盘活动、空间监控和设备选择"
 
-#: Resource_Monitor@Ory0n/prefs.js:460
-msgid "All Panels"
-msgstr "所有面板"
+#: Resource_Monitor@Ory0n/prefs/disk.js Resource_Monitor@Ory0n/prefs/net.js
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Common"
+msgstr "通用"
 
-#: Resource_Monitor@Ory0n/prefs.js:461
-msgid "All Panels (Requires Dash to Panel)"
-msgstr "所有面板（需要 Dash to Panel）"
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Configure shared disk settings for panel indicators"
+msgstr "为面板指示器配置共享的磁盘设置"
 
-#: Resource_Monitor@Ory0n/prefs.js:469
+#: Resource_Monitor@Ory0n/prefs/disk.js Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Show Device Name"
+msgstr "显示设备名称"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Display the configured disk label in the panel"
+msgstr "在面板中显示已配置的磁盘标签"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Activity"
+msgstr "活动"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Configure disk activity indicators"
+msgstr "配置磁盘活动指示器"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Show disk activity statistics in the panel"
+msgstr "在面板中显示磁盘活动统计"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Reserve a fixed amount of space for disk activity values"
+msgstr "为磁盘活动数值预留固定空间"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Aggregation"
+msgstr "聚合方式"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Choose between a single combined value and per-device values"
+msgstr "在单一汇总值和按设备值之间选择"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Combined"
+msgstr "汇总"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Per Device"
+msgstr "按设备"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Choose how disk activity values are formatted"
+msgstr "选择磁盘活动数值的格式"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Choose how many decimal places are shown for disk activity"
+msgstr "选择磁盘活动显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Activity Colors"
+msgstr "活动颜色"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Manage threshold colors for disk activity"
+msgstr "管理磁盘活动的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Space"
+msgstr "空间"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Configure disk space indicators"
+msgstr "配置磁盘空间指示器"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Show disk space usage in the panel"
+msgstr "在面板中显示磁盘空间使用情况"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Reserve a fixed amount of space for disk space values"
+msgstr "为磁盘空间数值预留固定空间"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js Resource_Monitor@Ory0n/prefs/gpu.js
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Value Format"
+msgstr "数值格式"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js Resource_Monitor@Ory0n/prefs/gpu.js
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Choose between percentage and numeric values"
+msgstr "在百分比和数值之间选择"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Choose how numeric disk space values are formatted"
+msgstr "选择磁盘空间数值的格式"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js Resource_Monitor@Ory0n/prefs/gpu.js
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Tracked Value"
+msgstr "监控值"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Choose whether to monitor used or free space"
+msgstr "选择监控已用还是可用空间"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Used Space"
+msgstr "已用空间"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Free Space"
+msgstr "可用空间"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Choose how many decimal places are shown for disk space values"
+msgstr "选择磁盘空间数值显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Space Colors"
+msgstr "空间颜色"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Manage threshold colors for disk space usage"
+msgstr "管理磁盘空间使用情况的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Devices"
+msgstr "设备"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Choose which disks to monitor"
+msgstr "选择要监测的磁盘"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Show All Devices"
+msgstr "显示所有设备"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Include every detected device in the device list"
+msgstr "将所有检测到的设备加入设备列表"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js Resource_Monitor@Ory0n/prefs/gpu.js
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Device"
+msgstr "设备"
+
+#: Resource_Monitor@Ory0n/prefs/disk.js
+msgid "Mount Point"
+msgstr "挂载点"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "General"
+msgstr "常规"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "General Preferences"
+msgstr "常规首选项"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid ""
+"Control panel placement, interaction behavior, and shared formatting options"
+msgstr "控制面板位置、交互行为和共享的格式化选项"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Behavior"
+msgstr "行为"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Choose how the indicator behaves in GNOME Shell"
+msgstr "选择指示器在 GNOME Shell 中的行为方式"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Refresh Interval"
+msgstr "刷新间隔"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Controls how often resource values are updated"
+msgstr "控制资源值的更新频率"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Panel Position"
+msgstr "面板位置"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Choose where the indicator appears in the panel"
+msgstr "选择指示器在面板中出现的位置"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Left"
+msgstr "左侧"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Center"
+msgstr "中间"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Right"
+msgstr "右侧"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Display Mode"
+msgstr "显示模式"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
 msgid ""
 "Show the indicator only on the primary panel or mirror it on every Dash to "
 "Panel panel"
 msgstr "仅在主面板上显示指示器，或在每个 Dash to Panel 面板上同步显示"
 
-#: Resource_Monitor@Ory0n/prefs.js:472
-msgid ""
-"Show the indicator on the primary panel. Multi-panel mode requires Dash to "
-"Panel."
-msgstr "在主面板上显示指示器。多面板模式需要 Dash to Panel。"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Primary Panel Only"
+msgstr "仅主面板"
 
-#: Resource_Monitor@Ory0n/prefs.js:478
-msgid "Used Memory"
-msgstr "已用内存"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "All Panels (Requires Dash to Panel)"
+msgstr "所有面板（需要 Dash to Panel）"
 
-#: Resource_Monitor@Ory0n/prefs.js:479
-msgid "Free Memory"
-msgstr "可用内存"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Open Preferences on Right-Click"
+msgstr "右键点击时打开首选项"
 
-#: Resource_Monitor@Ory0n/prefs.js:485
-msgid "Used Space"
-msgstr "已用空间"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Open the preferences window when the indicator is right-clicked"
+msgstr "右键点击指示器时打开首选项窗口"
 
-#: Resource_Monitor@Ory0n/prefs.js:486
-msgid "Free Space"
-msgstr "可用空间"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Appearance"
+msgstr "外观"
 
-#: Resource_Monitor@Ory0n/prefs.js:492
-msgid "B/s"
-msgstr "B/s"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Adjust how values are formatted and shown in the panel"
+msgstr "调整数值在面板中的格式化与显示方式"
 
-#: Resource_Monitor@Ory0n/prefs.js:493
-msgid "b/s"
-msgstr "b/s"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Data Unit Base"
+msgstr "数据单位基准"
 
-#: Resource_Monitor@Ory0n/prefs.js:561
-#, javascript-format
-msgid "Current unit base: %s"
-msgstr "当前单位基准：%s"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Choose whether data units use SI (1000) or IEC (1024) scaling"
+msgstr "选择数据单位使用 SI (1000) 还是 IEC (1024) 换算"
 
-#: Resource_Monitor@Ory0n/prefs.js:584
-msgid "Add Threshold"
-msgstr "添加阈值"
+#: Resource_Monitor@Ory0n/prefs/global.js
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "SI (1000)"
+msgstr "SI (1000)"
 
-#: Resource_Monitor@Ory0n/prefs.js:879
-msgid "Yes"
-msgstr "是"
+#: Resource_Monitor@Ory0n/prefs/global.js
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "IEC (1024)"
+msgstr "IEC (1024)"
 
-#: Resource_Monitor@Ory0n/prefs.js:879
-msgid "No"
-msgstr "否"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Show Icons"
+msgstr "显示图标"
 
-#: Resource_Monitor@Ory0n/prefs.js:884 Resource_Monitor@Ory0n/prefs.js:908
-msgid "AMD (sysfs)"
-msgstr "AMD (sysfs)"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Display symbolic icons next to monitored resources"
+msgstr "在受监控的资源旁显示符号图标"
 
-#: Resource_Monitor@Ory0n/prefs.js:888 Resource_Monitor@Ory0n/prefs.js:911
-msgid "Intel (sysfs)"
-msgstr "Intel (sysfs)"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Icon Position"
+msgstr "图标位置"
 
-#: Resource_Monitor@Ory0n/prefs.js:891 Resource_Monitor@Ory0n/prefs.js:905
-msgid "NVIDIA (nvidia-smi)"
-msgstr "NVIDIA (nvidia-smi)"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Choose whether icons appear before or after the values"
+msgstr "选择图标显示在数值之前还是之后"
 
-#: Resource_Monitor@Ory0n/prefs.js:915
-msgid "None"
-msgstr "无"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Secondary Metrics Separator"
+msgstr "次要指标分隔符"
 
-#: Resource_Monitor@Ory0n/prefs.js:920 Resource_Monitor@Ory0n/prefs.js:937
-msgid "Monitoring Sources"
-msgstr "监测来源"
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Choose how secondary metrics are separated in the panel"
+msgstr "选择次要指标在面板中的分隔方式"
 
-#: Resource_Monitor@Ory0n/prefs.js:925 Resource_Monitor@Ory0n/prefs.js:942
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Dot"
+msgstr "圆点"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Slash"
+msgstr "斜杠"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Square Brackets"
+msgstr "方括号"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Launch Action"
+msgstr "启动动作"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Choose what happens when you left-click the indicator"
+msgstr "选择左键点击指示器时执行的操作"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Custom Command"
+msgstr "自定义命令"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Left-Click Action"
+msgstr "左键点击操作"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Choose which app or command runs on left-click"
+msgstr "选择左键点击时运行的应用或命令"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Used when Left-Click Action is set to Custom Command"
+msgstr "仅在左键点击操作设为自定义命令时使用"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Resource Order"
+msgstr "资源顺序"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Reorder the resources shown in the panel"
+msgstr "重新排列面板中显示的资源"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "RAM"
+msgstr "内存"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Swap"
+msgstr "交换空间"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Disk Activity"
+msgstr "磁盘活动"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Disk Space"
+msgstr "磁盘空间"
+
+#: Resource_Monitor@Ory0n/prefs/global.js Resource_Monitor@Ory0n/prefs/net.js
+msgid "Ethernet"
+msgstr "以太网"
+
+#: Resource_Monitor@Ory0n/prefs/global.js Resource_Monitor@Ory0n/prefs/net.js
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: Resource_Monitor@Ory0n/prefs/global.js Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "GPU"
+msgstr "GPU"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Move Up"
+msgstr "上移"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
+msgid "Move Down"
+msgstr "下移"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "GPU Preferences"
+msgstr "GPU 首选项"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Configure GPU usage, memory, devices, and diagnostics"
+msgstr "配置 GPU 使用率、显存、设备和诊断"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Configure how GPU usage is shown in the panel"
+msgstr "配置 GPU 使用率在面板中的显示方式"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Show GPU usage in the panel"
+msgstr "在面板中显示 GPU 使用率"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Reserve a fixed amount of space for GPU usage values"
+msgstr "为 GPU 使用率数值预留固定空间"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Show the selected GPU name next to the panel values"
+msgstr "在面板数值旁显示所选 GPU 的名称"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Choose how many decimal places are shown for GPU usage"
+msgstr "选择 GPU 使用率显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Manage threshold colors for GPU usage"
+msgstr "管理 GPU 使用率的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Memory"
+msgstr "内存"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Configure how GPU memory is shown in the panel"
+msgstr "配置显存在面板中的显示方式"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Choose how numeric GPU memory values are formatted"
+msgstr "选择显存数值的格式"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Choose whether to monitor used or free GPU memory"
+msgstr "选择监控已用还是可用显存"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Choose how many decimal places are shown for GPU memory"
+msgstr "选择显存数值显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Memory Colors"
+msgstr "内存颜色"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Manage threshold colors for GPU memory"
+msgstr "管理显存的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Choose which GPUs to monitor"
+msgstr "选择要监测的 GPU"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Name"
+msgstr "名称"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Monitor Usage"
+msgstr "监控使用率"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Monitor Memory"
+msgstr "监控显存"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Diagnostics"
+msgstr "诊断"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "View GPU monitoring sources and available readings"
+msgstr "查看 GPU 监测来源和可用数据"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
 msgid "Detected GPUs"
 msgstr "检测到的 GPU"
 
-#: Resource_Monitor@Ory0n/prefs.js:926
+#: Resource_Monitor@Ory0n/prefs/gpu.js
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: Resource_Monitor@Ory0n/prefs.js:949
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Yes"
+msgstr "是"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "No"
+msgstr "否"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "GPU Diagnostics Error"
+msgstr "GPU 诊断错误"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Could not read GPU diagnostics on this system"
+msgstr "无法在此系统上读取 GPU 诊断信息"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "NVIDIA (nvidia-smi)"
+msgstr "NVIDIA (nvidia-smi)"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "AMD (sysfs)"
+msgstr "AMD (sysfs)"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Intel (sysfs)"
+msgstr "Intel (sysfs)"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "Monitoring Sources"
+msgstr "监测来源"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
+msgid "None"
+msgstr "无"
+
+#: Resource_Monitor@Ory0n/prefs/gpu.js
 msgid "GPU Monitoring Unavailable"
 msgstr "GPU 监测不可用"
 
-#: Resource_Monitor@Ory0n/prefs.js:951
+#: Resource_Monitor@Ory0n/prefs/gpu.js
 msgid ""
 "No supported monitoring source was found for an NVIDIA, AMD, or Intel GPU"
 msgstr "未找到适用于 NVIDIA、AMD 或 Intel GPU 的受支持监测来源"
 
-#: Resource_Monitor@Ory0n/prefs.js:962
+#: Resource_Monitor@Ory0n/prefs/gpu.js
 #, javascript-format
 msgid "Device: %s | Source: %s | Usage: %s | Memory: %s | Temperature: %s"
 msgstr "设备：%s | 来源：%s | 使用率：%s | 显存：%s | 温度：%s"
 
-#: Resource_Monitor@Ory0n/prefs.js:981
-msgid "GPU Diagnostics Error"
-msgstr "GPU 诊断错误"
+#: Resource_Monitor@Ory0n/prefs/helpers.js
+msgid "Remove Threshold"
+msgstr "移除阈值"
 
-#: Resource_Monitor@Ory0n/prefs.js:982
-msgid "Could not read GPU diagnostics on this system"
-msgstr "无法在此系统上读取 GPU 诊断信息"
+#: Resource_Monitor@Ory0n/prefs/helpers.js
+msgid "Preview"
+msgstr "预览"
 
-#: Resource_Monitor@Ory0n/prefs.js:1119
+#: Resource_Monitor@Ory0n/prefs/helpers.js
+msgid "Above"
+msgstr "高于"
+
+#: Resource_Monitor@Ory0n/prefs/helpers.js
+msgid "Display Name"
+msgstr "显示名称"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Swap Preferences"
+msgstr "交换空间首选项"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "RAM Preferences"
+msgstr "内存首选项"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Configure swap metrics, scale, and low-swap alerts"
+msgstr "配置交换空间指标、比例和空间不足警报"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Configure memory metrics, scale, and alert thresholds"
+msgstr "配置内存指标、单位量级和警报阈值"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Configure how swap usage is shown in the panel"
+msgstr "配置交换空间使用率在面板中的显示方式"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Configure how RAM usage is shown in the panel"
+msgstr "配置内存使用率在面板中的显示方式"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Show swap usage in the panel"
+msgstr "在面板中显示交换空间使用率"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Show RAM usage in the panel"
+msgstr "在面板中显示内存使用率"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Reserve a fixed amount of space for the swap value"
+msgstr "为交换空间数值预留固定空间"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Reserve a fixed amount of space for the RAM value"
+msgstr "为内存数值预留固定空间"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Choose how numeric swap values are formatted"
+msgstr "选择交换空间数值的格式"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Choose how numeric RAM values are formatted"
+msgstr "选择内存数值的格式"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Choose whether to monitor used or free swap"
+msgstr "选择监控已用还是可用交换空间"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Choose whether to monitor used or free memory"
+msgstr "选择监控已用内存还是可用内存"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Choose how many decimal places are shown for swap values"
+msgstr "选择交换空间数值显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Choose how many decimal places are shown for RAM values"
+msgstr "选择内存数值显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Swap Colors"
+msgstr "交换空间颜色"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Manage threshold colors for swap usage"
+msgstr "管理交换空间使用率的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Manage threshold colors for RAM usage"
+msgstr "管理内存使用率的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Alert"
+msgstr "警报"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Configure the low-swap warning threshold"
+msgstr "配置交换空间不足警告阈值"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Configure the low-memory warning threshold"
+msgstr "配置内存不足警告阈值"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Enable Alert"
+msgstr "启用警报"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid ""
+"Show a notification when available swap drops below the configured limit"
+msgstr "当可用交换空间低于配置的限制时显示通知"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid ""
+"Show a notification when available memory drops below the configured limit"
+msgstr "当可用内存低于配置的限制时显示通知"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Threshold"
+msgstr "阈值"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Trigger the alert when free swap is lower than this percentage"
+msgstr "当可用交换空间低于此百分比时触发警报"
+
+#: Resource_Monitor@Ory0n/prefs/memory.js
+msgid "Show an alert when available memory falls below this percentage"
+msgstr "可用内存低于此百分比时显示警报"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Network"
+msgstr "网络"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Network Preferences"
+msgstr "网络首选项"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Configure throughput units and per-interface indicators"
+msgstr "配置吞吐量单位和各接口的指示器"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Configure shared network display settings"
+msgstr "配置共享的网络显示设置"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Auto-Hide Inactive"
+msgstr "自动隐藏未活动接口"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Hide interfaces that do not have an active NetworkManager connection"
+msgstr "隐藏没有活动 NetworkManager 连接的接口"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Base Unit"
+msgstr "基础单位"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Choose whether throughput is displayed in bytes or bits"
+msgstr "选择吞吐量以字节还是比特显示"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "B/s"
+msgstr "B/s"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "b/s"
+msgstr "b/s"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Choose how network throughput values are formatted"
+msgstr "选择网络吞吐量数值的格式"
+
+#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Kilo"
+msgstr "千级（K）"
+
+#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Mega"
+msgstr "兆级（M）"
+
+#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Giga"
+msgstr "吉级（G）"
+
+#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Tera"
+msgstr "太级（T）"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Configure how Wi-Fi traffic is shown in the panel"
+msgstr "配置 Wi-Fi 流量在面板中的显示方式"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Configure how wired traffic is shown in the panel"
+msgstr "配置有线流量在面板中的显示方式"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Show Wi-Fi traffic in the panel"
+msgstr "在面板中显示 Wi-Fi 流量"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Show Ethernet traffic in the panel"
+msgstr "在面板中显示以太网流量"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Reserve a fixed amount of space for Wi-Fi throughput"
+msgstr "为 Wi-Fi 吞吐量预留固定空间"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Reserve a fixed amount of space for Ethernet throughput"
+msgstr "为以太网吞吐量预留固定空间"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Choose how many decimal places are shown for Wi-Fi throughput"
+msgstr "选择 Wi-Fi 吞吐量显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Choose how many decimal places are shown for Ethernet throughput"
+msgstr "选择以太网吞吐量显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Wi-Fi Colors"
+msgstr "Wi-Fi 颜色"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Ethernet Colors"
+msgstr "以太网颜色"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Manage threshold colors for Wi-Fi throughput"
+msgstr "管理 Wi-Fi 吞吐量的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/net.js
+msgid "Manage threshold colors for Ethernet throughput"
+msgstr "管理以太网吞吐量的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Temperature"
+msgstr "温度"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Temperature Preferences"
+msgstr "温度首选项"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Configure CPU and GPU temperature units, sensors, and visibility"
+msgstr "配置 CPU 和 GPU 温度单位、传感器及可见性"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Configure shared temperature display settings"
+msgstr "配置共享的温度显示设置"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Temperature Unit"
+msgstr "温度单位"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Use Celsius or Fahrenheit for all temperatures"
+msgstr "所有温度均使用摄氏度或华氏度"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "°C"
+msgstr "°C"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "°F"
+msgstr "°F"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "CPU Temperature"
+msgstr "CPU 温度"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Configure how CPU temperature is shown in the panel"
+msgstr "配置 CPU 温度在面板中的显示方式"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Show CPU temperature in the panel"
+msgstr "在面板中显示 CPU 温度"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Reserve a fixed amount of space for CPU temperature values"
+msgstr "为 CPU 温度数值预留固定空间"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Choose how many decimal places are shown for CPU temperature"
+msgstr "选择 CPU 温度显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "CPU Temperature Colors"
+msgstr "CPU 温度颜色"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Manage threshold colors for CPU temperature"
+msgstr "管理 CPU 温度的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "CPU Sensors"
+msgstr "CPU 传感器"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Choose which CPU temperature sensors to monitor"
+msgstr "选择要监测的 CPU 温度传感器"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "GPU Temperature"
+msgstr "GPU 温度"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Configure how GPU temperature is shown in the panel"
+msgstr "配置 GPU 温度在面板中的显示方式"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Show GPU temperature in the panel"
+msgstr "在面板中显示 GPU 温度"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Reserve a fixed amount of space for GPU temperature values"
+msgstr "为 GPU 温度数值预留固定空间"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Choose how many decimal places are shown for GPU temperature"
+msgstr "选择 GPU 温度显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "GPU Temperature Colors"
+msgstr "GPU 温度颜色"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Manage threshold colors for GPU temperature"
+msgstr "管理 GPU 温度的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "GPU Sensors"
+msgstr "GPU 传感器"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Choose which GPU temperature sensors to monitor"
+msgstr "选择要监测的 GPU 温度传感器"
+
+#: Resource_Monitor@Ory0n/prefs/thermal.js
+msgid "Monitor"
+msgstr "监控"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Numeric"
+msgstr "数值"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Used Memory"
+msgstr "已用内存"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Free Memory"
+msgstr "可用内存"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Decimal Places"
+msgstr "小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Rounding Mode"
+msgstr "取整方式"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid ""
+"Show values with the selected decimal places, or round down to fixed steps"
+msgstr "按所选小数位数显示数值，或按固定步长向下取整"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Precise"
+msgstr "精确"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Step"
+msgstr "步进"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Step Size"
+msgstr "步长"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Round down to multiples of this value in step mode"
+msgstr "在步长模式下，向下取整为此数值的整数倍"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+#, javascript-format
+msgid "Current unit base: %s"
+msgstr "当前单位基准：%s"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
+msgid "Add Threshold"
+msgstr "添加阈值"
+
+#: Resource_Monitor@Ory0n/prefs/widgets.js
 msgid "Threshold Colors"
 msgstr "阈值颜色"
 
-#: Resource_Monitor@Ory0n/prefs.js:1121
+#: Resource_Monitor@Ory0n/prefs/widgets.js
 msgid ""
 "Rules are matched from the highest threshold downward. Values that do not go "
 "higher than any threshold keep the default color."
 msgstr "规则从最高阈值开始向下匹配。未超过任何阈值的值将保留默认颜色。"
 
-#: Resource_Monitor@Ory0n/prefs.js:1132
+#: Resource_Monitor@Ory0n/prefs/widgets.js
 msgid "Threshold Rules"
 msgstr "阈值规则"
 
-#: Resource_Monitor@Ory0n/prefs.js:1134
+#: Resource_Monitor@Ory0n/prefs/widgets.js
 msgid "Expand to manage thresholds and colors for this metric"
 msgstr "展开以管理此指标的阈值和颜色"
 
-#: Resource_Monitor@Ory0n/prefs.js:1149 Resource_Monitor@Ory0n/prefs.js:1316
-msgid "CPU"
-msgstr "处理器"
-
-#: Resource_Monitor@Ory0n/prefs.js:1150 Resource_Monitor@Ory0n/prefs.js:1488
-msgid "RAM"
-msgstr "内存"
-
-#: Resource_Monitor@Ory0n/prefs.js:1151 Resource_Monitor@Ory0n/prefs.js:1598
-#: Resource_Monitor@Ory0n/prefs.js:1611
-msgid "Swap"
-msgstr "交换空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1152
-msgid "Disk Activity"
-msgstr "磁盘活动"
-
-#: Resource_Monitor@Ory0n/prefs.js:1153
-msgid "Disk Space"
-msgstr "磁盘空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1154 Resource_Monitor@Ory0n/prefs.js:1750
-msgid "Ethernet"
-msgstr "以太网"
-
-#: Resource_Monitor@Ory0n/prefs.js:1155 Resource_Monitor@Ory0n/prefs.js:1799
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-
-#: Resource_Monitor@Ory0n/prefs.js:1156 Resource_Monitor@Ory0n/prefs.js:2182
-msgid "GPU"
-msgstr "GPU"
-
-#: Resource_Monitor@Ory0n/prefs.js:1196
-msgid "General"
-msgstr "常规"
-
-#: Resource_Monitor@Ory0n/prefs.js:1202
-msgid "General Preferences"
-msgstr "常规首选项"
-
-#: Resource_Monitor@Ory0n/prefs.js:1204
-msgid ""
-"Control panel placement, interaction behavior, and shared formatting options"
-msgstr "控制面板位置、交互行为和共享的格式化选项"
-
-#: Resource_Monitor@Ory0n/prefs.js:1211
-msgid "Behavior"
-msgstr "行为"
-
-#: Resource_Monitor@Ory0n/prefs.js:1212
-msgid "Choose how the indicator behaves in GNOME Shell"
-msgstr "选择指示器在 GNOME Shell 中的行为方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1216
-msgid "Refresh Interval"
-msgstr "刷新间隔"
-
-#: Resource_Monitor@Ory0n/prefs.js:1217
-msgid "Controls how often resource values are updated"
-msgstr "控制资源值的更新频率"
-
-#: Resource_Monitor@Ory0n/prefs.js:1223
-msgid "Panel Position"
-msgstr "面板位置"
-
-#: Resource_Monitor@Ory0n/prefs.js:1224
-msgid "Choose where the indicator appears in the panel"
-msgstr "选择指示器在面板中出现的位置"
-
-#: Resource_Monitor@Ory0n/prefs.js:1230
-msgid "Display Mode"
-msgstr "显示模式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1237
-msgid "Open Preferences on Right-Click"
-msgstr "右键点击时打开首选项"
-
-#: Resource_Monitor@Ory0n/prefs.js:1238
-msgid "Open the preferences window when the indicator is right-clicked"
-msgstr "右键点击指示器时打开首选项窗口"
-
-#: Resource_Monitor@Ory0n/prefs.js:1245
-msgid "Appearance"
-msgstr "外观"
-
-#: Resource_Monitor@Ory0n/prefs.js:1246
-msgid "Adjust how values are formatted and shown in the panel"
-msgstr "调整数值在面板中的格式化与显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1250
-msgid "Data Unit Base"
-msgstr "数据单位基准"
-
-#: Resource_Monitor@Ory0n/prefs.js:1251
-msgid "Choose whether data units use SI (1000) or IEC (1024) scaling"
-msgstr "选择数据单位使用 SI (1000) 还是 IEC (1024) 换算"
-
-#: Resource_Monitor@Ory0n/prefs.js:1257
-msgid "Show Icons"
-msgstr "显示图标"
-
-#: Resource_Monitor@Ory0n/prefs.js:1258
-msgid "Display symbolic icons next to monitored resources"
-msgstr "在受监控的资源旁显示符号图标"
-
-#: Resource_Monitor@Ory0n/prefs.js:1264
-msgid "Icon Position"
-msgstr "图标位置"
-
-#: Resource_Monitor@Ory0n/prefs.js:1265
-msgid "Choose whether icons appear before or after the values"
-msgstr "选择图标显示在数值之前还是之后"
-
-#: Resource_Monitor@Ory0n/prefs.js:1271
-msgid "Secondary Metrics Separator"
-msgstr "次要指标分隔符"
-
-#: Resource_Monitor@Ory0n/prefs.js:1272
-msgid "Choose how secondary metrics are separated in the panel"
-msgstr "选择次要指标在面板中的分隔方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1279
-msgid "Launch Action"
-msgstr "启动动作"
-
-#: Resource_Monitor@Ory0n/prefs.js:1280
-msgid "Choose what happens when you left-click the indicator"
-msgstr "选择左键点击指示器时执行的操作"
-
-#: Resource_Monitor@Ory0n/prefs.js:1284
-msgid "Left-Click Action"
-msgstr "左键点击操作"
-
-#: Resource_Monitor@Ory0n/prefs.js:1285
-msgid "Choose which app or command runs on left-click"
-msgstr "选择左键点击时运行的应用或命令"
-
-#: Resource_Monitor@Ory0n/prefs.js:1291 Resource_Monitor@Ory0n/prefs.js:2385
-msgid "Custom Command"
-msgstr "自定义命令"
-
-#: Resource_Monitor@Ory0n/prefs.js:1292
-msgid "Used when Left-Click Action is set to Custom Command"
-msgstr "仅在左键点击操作设为自定义命令时使用"
-
-#: Resource_Monitor@Ory0n/prefs.js:1299
-msgid "Resource Order"
-msgstr "资源顺序"
-
-#: Resource_Monitor@Ory0n/prefs.js:1300
-msgid "Reorder the resources shown in the panel"
-msgstr "重新排列面板中显示的资源"
-
-#: Resource_Monitor@Ory0n/prefs.js:1322
-msgid "CPU Preferences"
-msgstr "CPU 首选项"
-
-#: Resource_Monitor@Ory0n/prefs.js:1323
-msgid "Configure CPU usage, frequency, and load average indicators"
-msgstr "配置 CPU 使用率、频率和平均负载指示器"
-
-#: Resource_Monitor@Ory0n/prefs.js:1329 Resource_Monitor@Ory0n/prefs.js:2195
-msgid "Usage"
-msgstr "使用率"
-
-#: Resource_Monitor@Ory0n/prefs.js:1330
-msgid "Configure how CPU usage is shown in the panel"
-msgstr "配置 CPU 使用率在面板中的显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1334 Resource_Monitor@Ory0n/prefs.js:1383
-#: Resource_Monitor@Ory0n/prefs.js:1439 Resource_Monitor@Ory0n/prefs.js:1506
-#: Resource_Monitor@Ory0n/prefs.js:1616 Resource_Monitor@Ory0n/prefs.js:1755
-#: Resource_Monitor@Ory0n/prefs.js:1804 Resource_Monitor@Ory0n/prefs.js:1884
-#: Resource_Monitor@Ory0n/prefs.js:1949 Resource_Monitor@Ory0n/prefs.js:2066
-#: Resource_Monitor@Ory0n/prefs.js:2124 Resource_Monitor@Ory0n/prefs.js:2200
-msgid "Show in Panel"
-msgstr "在面板中显示"
-
-#: Resource_Monitor@Ory0n/prefs.js:1335
-msgid "Show CPU usage in the panel"
-msgstr "在面板中显示 CPU 使用率"
-
-#: Resource_Monitor@Ory0n/prefs.js:1341 Resource_Monitor@Ory0n/prefs.js:1390
-#: Resource_Monitor@Ory0n/prefs.js:1446 Resource_Monitor@Ory0n/prefs.js:1513
-#: Resource_Monitor@Ory0n/prefs.js:1623 Resource_Monitor@Ory0n/prefs.js:1762
-#: Resource_Monitor@Ory0n/prefs.js:1811 Resource_Monitor@Ory0n/prefs.js:1891
-#: Resource_Monitor@Ory0n/prefs.js:1956 Resource_Monitor@Ory0n/prefs.js:2073
-#: Resource_Monitor@Ory0n/prefs.js:2131 Resource_Monitor@Ory0n/prefs.js:2207
-msgid "Reserved Width"
-msgstr "预留宽度"
-
-#: Resource_Monitor@Ory0n/prefs.js:1342
-msgid "Reserve a fixed amount of space for the CPU value"
-msgstr "为 CPU 数值预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1348 Resource_Monitor@Ory0n/prefs.js:1404
-#: Resource_Monitor@Ory0n/prefs.js:1453 Resource_Monitor@Ory0n/prefs.js:1543
-#: Resource_Monitor@Ory0n/prefs.js:1653 Resource_Monitor@Ory0n/prefs.js:1769
-#: Resource_Monitor@Ory0n/prefs.js:1818 Resource_Monitor@Ory0n/prefs.js:1914
-#: Resource_Monitor@Ory0n/prefs.js:1986 Resource_Monitor@Ory0n/prefs.js:2080
-#: Resource_Monitor@Ory0n/prefs.js:2138 Resource_Monitor@Ory0n/prefs.js:2221
-#: Resource_Monitor@Ory0n/prefs.js:2279
-msgid "Decimal Places"
-msgstr "小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:1349
-msgid "Choose how many decimal places are shown for CPU usage"
-msgstr "选择 CPU 使用率显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:1355 Resource_Monitor@Ory0n/prefs.js:1411
-#: Resource_Monitor@Ory0n/prefs.js:1460 Resource_Monitor@Ory0n/prefs.js:1550
-#: Resource_Monitor@Ory0n/prefs.js:1660 Resource_Monitor@Ory0n/prefs.js:1776
-#: Resource_Monitor@Ory0n/prefs.js:1825 Resource_Monitor@Ory0n/prefs.js:1921
-#: Resource_Monitor@Ory0n/prefs.js:1993 Resource_Monitor@Ory0n/prefs.js:2087
-#: Resource_Monitor@Ory0n/prefs.js:2145 Resource_Monitor@Ory0n/prefs.js:2228
-#: Resource_Monitor@Ory0n/prefs.js:2286
-msgid "Rounding Mode"
-msgstr "取整方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1356 Resource_Monitor@Ory0n/prefs.js:1412
-#: Resource_Monitor@Ory0n/prefs.js:1461 Resource_Monitor@Ory0n/prefs.js:1551
-#: Resource_Monitor@Ory0n/prefs.js:1661 Resource_Monitor@Ory0n/prefs.js:1777
-#: Resource_Monitor@Ory0n/prefs.js:1826 Resource_Monitor@Ory0n/prefs.js:1922
-#: Resource_Monitor@Ory0n/prefs.js:1994 Resource_Monitor@Ory0n/prefs.js:2088
-#: Resource_Monitor@Ory0n/prefs.js:2146 Resource_Monitor@Ory0n/prefs.js:2229
-#: Resource_Monitor@Ory0n/prefs.js:2287
-msgid ""
-"Show values with the selected decimal places, or round down to fixed steps"
-msgstr "按所选小数位数显示数值，或按固定步长向下取整"
-
-#: Resource_Monitor@Ory0n/prefs.js:1362 Resource_Monitor@Ory0n/prefs.js:1418
-#: Resource_Monitor@Ory0n/prefs.js:1467 Resource_Monitor@Ory0n/prefs.js:1557
-#: Resource_Monitor@Ory0n/prefs.js:1667 Resource_Monitor@Ory0n/prefs.js:1783
-#: Resource_Monitor@Ory0n/prefs.js:1832 Resource_Monitor@Ory0n/prefs.js:1928
-#: Resource_Monitor@Ory0n/prefs.js:2000 Resource_Monitor@Ory0n/prefs.js:2094
-#: Resource_Monitor@Ory0n/prefs.js:2152 Resource_Monitor@Ory0n/prefs.js:2235
-#: Resource_Monitor@Ory0n/prefs.js:2293
-msgid "Step Size"
-msgstr "步长"
-
-#: Resource_Monitor@Ory0n/prefs.js:1363 Resource_Monitor@Ory0n/prefs.js:1419
-#: Resource_Monitor@Ory0n/prefs.js:1468 Resource_Monitor@Ory0n/prefs.js:1558
-#: Resource_Monitor@Ory0n/prefs.js:1668 Resource_Monitor@Ory0n/prefs.js:1784
-#: Resource_Monitor@Ory0n/prefs.js:1833 Resource_Monitor@Ory0n/prefs.js:1929
-#: Resource_Monitor@Ory0n/prefs.js:2001 Resource_Monitor@Ory0n/prefs.js:2095
-#: Resource_Monitor@Ory0n/prefs.js:2153 Resource_Monitor@Ory0n/prefs.js:2236
-#: Resource_Monitor@Ory0n/prefs.js:2294
-msgid "Round down to multiples of this value in step mode"
-msgstr "在步长模式下，向下取整为此数值的整数倍"
-
-#: Resource_Monitor@Ory0n/prefs.js:1370 Resource_Monitor@Ory0n/prefs.js:2243
-msgid "Usage Colors"
-msgstr "使用率颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1371
-msgid "Manage threshold colors for CPU usage"
-msgstr "管理 CPU 使用率的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1378
-msgid "Frequency"
-msgstr "频率"
-
-#: Resource_Monitor@Ory0n/prefs.js:1379
-msgid "Configure how CPU frequency is shown in the panel"
-msgstr "配置 CPU 频率在面板中的显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1384
-msgid "Show the current CPU frequency in the panel"
-msgstr "在面板中显示当前 CPU 频率"
-
-#: Resource_Monitor@Ory0n/prefs.js:1391
-msgid "Reserve a fixed amount of space for the frequency value"
-msgstr "为频率数值预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1397 Resource_Monitor@Ory0n/prefs.js:1527
-#: Resource_Monitor@Ory0n/prefs.js:1637 Resource_Monitor@Ory0n/prefs.js:1740
-#: Resource_Monitor@Ory0n/prefs.js:1905 Resource_Monitor@Ory0n/prefs.js:1970
-#: Resource_Monitor@Ory0n/prefs.js:2263
-msgid "Scale"
-msgstr "单位量级"
-
-#: Resource_Monitor@Ory0n/prefs.js:1398
-msgid "Choose how CPU frequency values are scaled"
-msgstr "选择 CPU 频率数值的量级单位"
-
-#: Resource_Monitor@Ory0n/prefs.js:1405
-msgid "Choose how many decimal places are shown for CPU frequency"
-msgstr "选择 CPU 频率显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:1426
-msgid "Frequency Colors"
-msgstr "频率颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1427
-msgid "Manage threshold colors for CPU frequency"
-msgstr "管理 CPU 频率的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1434
-msgid "Load Average"
-msgstr "平均负载"
-
-#: Resource_Monitor@Ory0n/prefs.js:1435
-msgid "Configure how system load average is shown in the panel"
-msgstr "配置系统平均负载在面板中的显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1440
-msgid "Show the load average in the panel"
-msgstr "在面板中显示平均负载"
-
-#: Resource_Monitor@Ory0n/prefs.js:1447
-msgid "Reserve a fixed amount of space for the load average value"
-msgstr "为平均负载数值预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1454
-msgid "Choose how many decimal places are shown for load average"
-msgstr "选择平均负载显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:1475
-msgid "Load Average Colors"
-msgstr "平均负载颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1476
-msgid "Manage threshold colors for load average"
-msgstr "管理平均负载的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1494
-msgid "RAM Preferences"
-msgstr "内存首选项"
-
-#: Resource_Monitor@Ory0n/prefs.js:1495
-msgid "Configure memory metrics, scale, and alert thresholds"
-msgstr "配置内存指标、单位量级和警报阈值"
-
-#: Resource_Monitor@Ory0n/prefs.js:1501 Resource_Monitor@Ory0n/prefs.js:2251
-msgid "Memory"
-msgstr "内存"
-
-#: Resource_Monitor@Ory0n/prefs.js:1502
-msgid "Configure how RAM usage is shown in the panel"
-msgstr "配置内存使用率在面板中的显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1507
-msgid "Show RAM usage in the panel"
-msgstr "在面板中显示内存使用率"
-
-#: Resource_Monitor@Ory0n/prefs.js:1514
-msgid "Reserve a fixed amount of space for the RAM value"
-msgstr "为内存数值预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1520 Resource_Monitor@Ory0n/prefs.js:1630
-#: Resource_Monitor@Ory0n/prefs.js:1963 Resource_Monitor@Ory0n/prefs.js:2256
-msgid "Value Format"
-msgstr "数值格式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1521 Resource_Monitor@Ory0n/prefs.js:1631
-#: Resource_Monitor@Ory0n/prefs.js:1964 Resource_Monitor@Ory0n/prefs.js:2257
-msgid "Choose between percentage and numeric values"
-msgstr "在百分比和数值之间选择"
-
-#: Resource_Monitor@Ory0n/prefs.js:1529
-msgid "Choose how numeric RAM values are formatted"
-msgstr "选择内存数值的格式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1536 Resource_Monitor@Ory0n/prefs.js:1646
-#: Resource_Monitor@Ory0n/prefs.js:1979 Resource_Monitor@Ory0n/prefs.js:2272
-msgid "Tracked Value"
-msgstr "监控值"
-
-#: Resource_Monitor@Ory0n/prefs.js:1537
-msgid "Choose whether to monitor used or free memory"
-msgstr "选择监控已用内存还是可用内存"
-
-#: Resource_Monitor@Ory0n/prefs.js:1544
-msgid "Choose how many decimal places are shown for RAM values"
-msgstr "选择内存数值显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:1565 Resource_Monitor@Ory0n/prefs.js:2301
-msgid "Memory Colors"
-msgstr "内存颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1566
-msgid "Manage threshold colors for RAM usage"
-msgstr "管理内存使用率的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1573 Resource_Monitor@Ory0n/prefs.js:1683
-msgid "Alert"
-msgstr "警报"
-
-#: Resource_Monitor@Ory0n/prefs.js:1574
-msgid "Configure the low-memory warning threshold"
-msgstr "配置内存不足警告阈值"
-
-#: Resource_Monitor@Ory0n/prefs.js:1578 Resource_Monitor@Ory0n/prefs.js:1688
-msgid "Enable Alert"
-msgstr "启用警报"
-
-#: Resource_Monitor@Ory0n/prefs.js:1579
-msgid ""
-"Show a notification when available memory drops below the configured limit"
-msgstr "当可用内存低于配置的限制时显示通知"
-
-#: Resource_Monitor@Ory0n/prefs.js:1585 Resource_Monitor@Ory0n/prefs.js:1695
-msgid "Threshold"
-msgstr "阈值"
-
-#: Resource_Monitor@Ory0n/prefs.js:1586
-msgid "Show an alert when available memory falls below this percentage"
-msgstr "可用内存低于此百分比时显示警报"
-
-#: Resource_Monitor@Ory0n/prefs.js:1604
-msgid "Swap Preferences"
-msgstr "交换空间首选项"
-
-#: Resource_Monitor@Ory0n/prefs.js:1605
-msgid "Configure swap metrics, scale, and low-swap alerts"
-msgstr "配置交换空间指标、比例和空间不足警报"
-
-#: Resource_Monitor@Ory0n/prefs.js:1612
-msgid "Configure how swap usage is shown in the panel"
-msgstr "配置交换空间使用率在面板中的显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1617
-msgid "Show swap usage in the panel"
-msgstr "在面板中显示交换空间使用率"
-
-#: Resource_Monitor@Ory0n/prefs.js:1624
-msgid "Reserve a fixed amount of space for the swap value"
-msgstr "为交换空间数值预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1639
-msgid "Choose how numeric swap values are formatted"
-msgstr "选择交换空间数值的格式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1647
-msgid "Choose whether to monitor used or free swap"
-msgstr "选择监控已用还是可用交换空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1654
-msgid "Choose how many decimal places are shown for swap values"
-msgstr "选择交换空间数值显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:1675
-msgid "Swap Colors"
-msgstr "交换空间颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1676
-msgid "Manage threshold colors for swap usage"
-msgstr "管理交换空间使用率的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1684
-msgid "Configure the low-swap warning threshold"
-msgstr "配置交换空间不足警告阈值"
-
-#: Resource_Monitor@Ory0n/prefs.js:1689
-msgid ""
-"Show a notification when available swap drops below the configured limit"
-msgstr "当可用交换空间低于配置的限制时显示通知"
-
-#: Resource_Monitor@Ory0n/prefs.js:1696
-msgid "Trigger the alert when free swap is lower than this percentage"
-msgstr "当可用交换空间低于此百分比时触发警报"
-
-#: Resource_Monitor@Ory0n/prefs.js:1708
-msgid "Network"
-msgstr "网络"
-
-#: Resource_Monitor@Ory0n/prefs.js:1714
-msgid "Network Preferences"
-msgstr "网络首选项"
-
-#: Resource_Monitor@Ory0n/prefs.js:1715
-msgid "Configure throughput units and per-interface indicators"
-msgstr "配置吞吐量单位和各接口的指示器"
-
-#: Resource_Monitor@Ory0n/prefs.js:1721 Resource_Monitor@Ory0n/prefs.js:1866
-#: Resource_Monitor@Ory0n/prefs.js:2048
-msgid "Common"
-msgstr "通用"
-
-#: Resource_Monitor@Ory0n/prefs.js:1722
-msgid "Configure shared network display settings"
-msgstr "配置共享的网络显示设置"
-
-#: Resource_Monitor@Ory0n/prefs.js:1726
-msgid "Auto-Hide Inactive"
-msgstr "自动隐藏未活动接口"
-
-#: Resource_Monitor@Ory0n/prefs.js:1727
-msgid "Hide interfaces that do not have an active NetworkManager connection"
-msgstr "隐藏没有活动 NetworkManager 连接的接口"
-
-#: Resource_Monitor@Ory0n/prefs.js:1733 Resource_Monitor@Ory0n/prefs.js:3176
-msgid "Base Unit"
-msgstr "基础单位"
-
-#: Resource_Monitor@Ory0n/prefs.js:1734
-msgid "Choose whether throughput is displayed in bytes or bits"
-msgstr "选择吞吐量以字节还是比特显示"
-
-#: Resource_Monitor@Ory0n/prefs.js:1742
-msgid "Choose how network throughput values are formatted"
-msgstr "选择网络吞吐量数值的格式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1751
-msgid "Configure how wired traffic is shown in the panel"
-msgstr "配置有线流量在面板中的显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1756
-msgid "Show Ethernet traffic in the panel"
-msgstr "在面板中显示以太网流量"
-
-#: Resource_Monitor@Ory0n/prefs.js:1763
-msgid "Reserve a fixed amount of space for Ethernet throughput"
-msgstr "为以太网吞吐量预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1770
-msgid "Choose how many decimal places are shown for Ethernet throughput"
-msgstr "选择以太网吞吐量显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:1791
-msgid "Ethernet Colors"
-msgstr "以太网颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1792
-msgid "Manage threshold colors for Ethernet throughput"
-msgstr "管理以太网吞吐量的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1800
-msgid "Configure how Wi-Fi traffic is shown in the panel"
-msgstr "配置 Wi-Fi 流量在面板中的显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1805
-msgid "Show Wi-Fi traffic in the panel"
-msgstr "在面板中显示 Wi-Fi 流量"
-
-#: Resource_Monitor@Ory0n/prefs.js:1812
-msgid "Reserve a fixed amount of space for Wi-Fi throughput"
-msgstr "为 Wi-Fi 吞吐量预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1819
-msgid "Choose how many decimal places are shown for Wi-Fi throughput"
-msgstr "选择 Wi-Fi 吞吐量显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:1840
-msgid "Wi-Fi Colors"
-msgstr "Wi-Fi 颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1841
-msgid "Manage threshold colors for Wi-Fi throughput"
-msgstr "管理 Wi-Fi 吞吐量的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1853
-msgid "Disk"
-msgstr "磁盘"
-
-#: Resource_Monitor@Ory0n/prefs.js:1859
-msgid "Disk Preferences"
-msgstr "磁盘首选项"
-
-#: Resource_Monitor@Ory0n/prefs.js:1860
-msgid "Configure activity, space monitoring, and device selection"
-msgstr "配置磁盘活动、空间监控和设备选择"
-
-#: Resource_Monitor@Ory0n/prefs.js:1867
-msgid "Configure shared disk settings for panel indicators"
-msgstr "为面板指示器配置共享的磁盘设置"
-
-#: Resource_Monitor@Ory0n/prefs.js:1871 Resource_Monitor@Ory0n/prefs.js:2214
-msgid "Show Device Name"
-msgstr "显示设备名称"
-
-#: Resource_Monitor@Ory0n/prefs.js:1872
-msgid "Display the configured disk label in the panel"
-msgstr "在面板中显示已配置的磁盘标签"
-
-#: Resource_Monitor@Ory0n/prefs.js:1879 Resource_Monitor@Ory0n/prefs.js:2956
-msgid "Activity"
-msgstr "活动"
-
-#: Resource_Monitor@Ory0n/prefs.js:1880
-msgid "Configure disk activity indicators"
-msgstr "配置磁盘活动指示器"
-
-#: Resource_Monitor@Ory0n/prefs.js:1885
-msgid "Show disk activity statistics in the panel"
-msgstr "在面板中显示磁盘活动统计"
-
-#: Resource_Monitor@Ory0n/prefs.js:1892
-msgid "Reserve a fixed amount of space for disk activity values"
-msgstr "为磁盘活动数值预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1898
-msgid "Aggregation"
-msgstr "聚合方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1899
-msgid "Choose between a single combined value and per-device values"
-msgstr "在单一汇总值和按设备值之间选择"
-
-#: Resource_Monitor@Ory0n/prefs.js:1907
-msgid "Choose how disk activity values are formatted"
-msgstr "选择磁盘活动数值的格式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1915
-msgid "Choose how many decimal places are shown for disk activity"
-msgstr "选择磁盘活动显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:1936
-msgid "Activity Colors"
-msgstr "活动颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1937
-msgid "Manage threshold colors for disk activity"
-msgstr "管理磁盘活动的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:1944 Resource_Monitor@Ory0n/prefs.js:2965
-msgid "Space"
-msgstr "空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1945
-msgid "Configure disk space indicators"
-msgstr "配置磁盘空间指示器"
-
-#: Resource_Monitor@Ory0n/prefs.js:1950
-msgid "Show disk space usage in the panel"
-msgstr "在面板中显示磁盘空间使用情况"
-
-#: Resource_Monitor@Ory0n/prefs.js:1957
-msgid "Reserve a fixed amount of space for disk space values"
-msgstr "为磁盘空间数值预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1972
-msgid "Choose how numeric disk space values are formatted"
-msgstr "选择磁盘空间数值的格式"
-
-#: Resource_Monitor@Ory0n/prefs.js:1980
-msgid "Choose whether to monitor used or free space"
-msgstr "选择监控已用还是可用空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:1987
-msgid "Choose how many decimal places are shown for disk space values"
-msgstr "选择磁盘空间数值显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:2008
-msgid "Space Colors"
-msgstr "空间颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:2009
-msgid "Manage threshold colors for disk space usage"
-msgstr "管理磁盘空间使用情况的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:2016 Resource_Monitor@Ory0n/prefs.js:2309
-msgid "Devices"
-msgstr "设备"
-
-#: Resource_Monitor@Ory0n/prefs.js:2017
-msgid "Choose which disks to monitor"
-msgstr "选择要监测的磁盘"
-
-#: Resource_Monitor@Ory0n/prefs.js:2021
-msgid "Show All Devices"
-msgstr "显示所有设备"
-
-#: Resource_Monitor@Ory0n/prefs.js:2022
-msgid "Include every detected device in the device list"
-msgstr "将所有检测到的设备加入设备列表"
-
-#: Resource_Monitor@Ory0n/prefs.js:2035
-msgid "Temperature"
-msgstr "温度"
-
-#: Resource_Monitor@Ory0n/prefs.js:2041
-msgid "Temperature Preferences"
-msgstr "温度首选项"
-
-#: Resource_Monitor@Ory0n/prefs.js:2042
-msgid "Configure CPU and GPU temperature units, sensors, and visibility"
-msgstr "配置 CPU 和 GPU 温度单位、传感器及可见性"
-
-#: Resource_Monitor@Ory0n/prefs.js:2049
-msgid "Configure shared temperature display settings"
-msgstr "配置共享的温度显示设置"
-
-#: Resource_Monitor@Ory0n/prefs.js:2053
-msgid "Temperature Unit"
-msgstr "温度单位"
-
-#: Resource_Monitor@Ory0n/prefs.js:2054
-msgid "Use Celsius or Fahrenheit for all temperatures"
-msgstr "所有温度均使用摄氏度或华氏度"
-
-#: Resource_Monitor@Ory0n/prefs.js:2061
-msgid "CPU Temperature"
-msgstr "CPU 温度"
-
-#: Resource_Monitor@Ory0n/prefs.js:2062
-msgid "Configure how CPU temperature is shown in the panel"
-msgstr "配置 CPU 温度在面板中的显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:2067
-msgid "Show CPU temperature in the panel"
-msgstr "在面板中显示 CPU 温度"
-
-#: Resource_Monitor@Ory0n/prefs.js:2074
-msgid "Reserve a fixed amount of space for CPU temperature values"
-msgstr "为 CPU 温度数值预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:2081
-msgid "Choose how many decimal places are shown for CPU temperature"
-msgstr "选择 CPU 温度显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:2102
-msgid "CPU Temperature Colors"
-msgstr "CPU 温度颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:2103
-msgid "Manage threshold colors for CPU temperature"
-msgstr "管理 CPU 温度的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:2110
-msgid "CPU Sensors"
-msgstr "CPU 传感器"
-
-#: Resource_Monitor@Ory0n/prefs.js:2111
-msgid "Choose which CPU temperature sensors to monitor"
-msgstr "选择要监测的 CPU 温度传感器"
-
-#: Resource_Monitor@Ory0n/prefs.js:2119
-msgid "GPU Temperature"
-msgstr "GPU 温度"
-
-#: Resource_Monitor@Ory0n/prefs.js:2120
-msgid "Configure how GPU temperature is shown in the panel"
-msgstr "配置 GPU 温度在面板中的显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:2125
-msgid "Show GPU temperature in the panel"
-msgstr "在面板中显示 GPU 温度"
-
-#: Resource_Monitor@Ory0n/prefs.js:2132
-msgid "Reserve a fixed amount of space for GPU temperature values"
-msgstr "为 GPU 温度数值预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:2139
-msgid "Choose how many decimal places are shown for GPU temperature"
-msgstr "选择 GPU 温度显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:2160
-msgid "GPU Temperature Colors"
-msgstr "GPU 温度颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:2161
-msgid "Manage threshold colors for GPU temperature"
-msgstr "管理 GPU 温度的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:2168
-msgid "GPU Sensors"
-msgstr "GPU 传感器"
-
-#: Resource_Monitor@Ory0n/prefs.js:2169
-msgid "Choose which GPU temperature sensors to monitor"
-msgstr "选择要监测的 GPU 温度传感器"
-
-#: Resource_Monitor@Ory0n/prefs.js:2188
-msgid "GPU Preferences"
-msgstr "GPU 首选项"
-
-#: Resource_Monitor@Ory0n/prefs.js:2189
-msgid "Configure GPU usage, memory, devices, and diagnostics"
-msgstr "配置 GPU 使用率、显存、设备和诊断"
-
-#: Resource_Monitor@Ory0n/prefs.js:2196
-msgid "Configure how GPU usage is shown in the panel"
-msgstr "配置 GPU 使用率在面板中的显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:2201
-msgid "Show GPU usage in the panel"
-msgstr "在面板中显示 GPU 使用率"
-
-#: Resource_Monitor@Ory0n/prefs.js:2208
-msgid "Reserve a fixed amount of space for GPU usage values"
-msgstr "为 GPU 使用率数值预留固定空间"
-
-#: Resource_Monitor@Ory0n/prefs.js:2215
-msgid "Show the selected GPU name next to the panel values"
-msgstr "在面板数值旁显示所选 GPU 的名称"
-
-#: Resource_Monitor@Ory0n/prefs.js:2222
-msgid "Choose how many decimal places are shown for GPU usage"
-msgstr "选择 GPU 使用率显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:2244
-msgid "Manage threshold colors for GPU usage"
-msgstr "管理 GPU 使用率的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:2252
-msgid "Configure how GPU memory is shown in the panel"
-msgstr "配置显存在面板中的显示方式"
-
-#: Resource_Monitor@Ory0n/prefs.js:2265
-msgid "Choose how numeric GPU memory values are formatted"
-msgstr "选择显存数值的格式"
-
-#: Resource_Monitor@Ory0n/prefs.js:2273
-msgid "Choose whether to monitor used or free GPU memory"
-msgstr "选择监控已用还是可用显存"
-
-#: Resource_Monitor@Ory0n/prefs.js:2280
-msgid "Choose how many decimal places are shown for GPU memory"
-msgstr "选择显存数值显示的小数位数"
-
-#: Resource_Monitor@Ory0n/prefs.js:2302
-msgid "Manage threshold colors for GPU memory"
-msgstr "管理显存的阈值颜色"
-
-#: Resource_Monitor@Ory0n/prefs.js:2310
-msgid "Choose which GPUs to monitor"
-msgstr "选择要监测的 GPU"
-
-#: Resource_Monitor@Ory0n/prefs.js:2316
-msgid "Diagnostics"
-msgstr "诊断"
-
-#: Resource_Monitor@Ory0n/prefs.js:2317
-msgid "View GPU monitoring sources and available readings"
-msgstr "查看 GPU 监测来源和可用数据"
-
-#: Resource_Monitor@Ory0n/prefs.js:2375 Resource_Monitor@Ory0n/prefs.js:2400
-msgid "Left"
-msgstr "左侧"
-
-#: Resource_Monitor@Ory0n/prefs.js:2376
-msgid "Center"
-msgstr "中间"
-
-#: Resource_Monitor@Ory0n/prefs.js:2377 Resource_Monitor@Ory0n/prefs.js:2401
-msgid "Right"
-msgstr "右侧"
-
-#: Resource_Monitor@Ory0n/prefs.js:2383
-msgid "GNOME System Monitor"
-msgstr "GNOME 系统监视器"
-
-#: Resource_Monitor@Ory0n/prefs.js:2384
-msgid "GNOME Usage"
-msgstr "GNOME 用量"
-
-#: Resource_Monitor@Ory0n/prefs.js:2391
-msgid "For example, gnome-system-monitor"
-msgstr "例如 gnome-system-monitor"
-
-#: Resource_Monitor@Ory0n/prefs.js:2531
-msgid "Move Up"
-msgstr "上移"
-
-#: Resource_Monitor@Ory0n/prefs.js:2551
-msgid "Move Down"
-msgstr "下移"
-
-#: Resource_Monitor@Ory0n/prefs.js:2813
-msgid "Combined"
-msgstr "汇总"
-
-#: Resource_Monitor@Ory0n/prefs.js:2814
-msgid "Per Device"
-msgstr "按设备"
-
-#: Resource_Monitor@Ory0n/prefs.js:2926 Resource_Monitor@Ory0n/prefs.js:3550
-msgid "Display Name"
-msgstr "显示名称"
-
-#: Resource_Monitor@Ory0n/prefs.js:2935 Resource_Monitor@Ory0n/prefs.js:3559
-#: Resource_Monitor@Ory0n/prefs/helpers.js:245
-msgid "Device"
-msgstr "设备"
-
-#: Resource_Monitor@Ory0n/prefs.js:2947
-msgid "Mount Point"
-msgstr "挂载点"
-
-#: Resource_Monitor@Ory0n/prefs.js:3270
-msgid "°C"
-msgstr "°C"
-
-#: Resource_Monitor@Ory0n/prefs.js:3271
-msgid "°F"
-msgstr "°F"
-
-#: Resource_Monitor@Ory0n/prefs.js:3569
-#: Resource_Monitor@Ory0n/prefs/helpers.js:252
-msgid "Name"
-msgstr "名称"
-
-#: Resource_Monitor@Ory0n/prefs.js:3578
-msgid "Monitor Usage"
-msgstr "监控使用率"
-
-#: Resource_Monitor@Ory0n/prefs.js:3587
-msgid "Monitor Memory"
-msgstr "监控显存"
-
-#: Resource_Monitor@Ory0n/prefs/helpers.js:82
-msgid "Preview"
-msgstr "预览"
-
-#: Resource_Monitor@Ory0n/prefs/helpers.js:114
-msgid "Above"
-msgstr "高于"
-
-#: Resource_Monitor@Ory0n/prefs/helpers.js:165
-msgid "Remove Threshold"
-msgstr "移除阈值"
-
-#: Resource_Monitor@Ory0n/prefs/helpers.js:298
-msgid "Monitor"
-msgstr "监控"
-
 #. Translators: %s is the extension name, Resource Monitor.
-#: Resource_Monitor@Ory0n/services/refreshers.js:199
+#: Resource_Monitor@Ory0n/services/refreshers.js
 #, javascript-format
 msgid "%s — Low Memory"
 msgstr "%s — 内存不足"
 
-#: Resource_Monitor@Ory0n/services/refreshers.js:201
-#, javascript-format
-msgid "Available RAM is below %d%%. Close unused applications to free memory."
-msgstr "可用内存低于 %d%%。请关闭不使用的应用以释放内存。"
-
-#. Translators: %s is the extension name, Resource Monitor.
-#: Resource_Monitor@Ory0n/services/refreshers.js:251
+#: Resource_Monitor@Ory0n/services/refreshers.js
 #, javascript-format
 msgid "%s — Low Swap"
 msgstr "%s — 交换空间不足"
 
-#: Resource_Monitor@Ory0n/services/refreshers.js:253
+#: Resource_Monitor@Ory0n/services/refreshers.js
+#, javascript-format
+msgid "Available RAM is below %d%%. Close unused applications to free memory."
+msgstr "可用内存低于 %d%%。请关闭不使用的应用以释放内存。"
+
+#: Resource_Monitor@Ory0n/services/refreshers.js
 #, javascript-format
 msgid ""
 "Free swap is below %d%%. Close unused applications to reduce memory usage."

@@ -1,45 +1,41 @@
 ---
 name: Bug report
 about: Report a problem with Resource Monitor
-title: "[Bug]: "
+title: "[Bug] "
 labels: bug
-assignees:
 ---
 
-## Before submitting
-
-- [ ] Checked for an extension update.
-- [ ] Searched existing issues for the same problem.
+<!-- Check for updates and search existing issues before submitting.
+Report vulnerabilities privately at https://github.com/0ry0n/Resource_Monitor/blob/HEAD/SECURITY.md -->
 
 ## Environment
 
 - Resource Monitor version:
+- Installation source (GNOME Extensions, GitHub release or local build):
 - GNOME Shell version:
 - Distribution and version:
 - Session type (Wayland or X11):
-- Installation source (GNOME Extensions, GitHub release or local build):
-- Other extensions involved, if any:
+- Other extensions involved:
+- Hardware and driver, if relevant:
 
 ## Steps to reproduce
 
-1.
-2.
-3.
+List the steps in order, including any relevant preferences.
 
 ## Expected behavior
 
-Describe what should happen.
+What did you expect to happen?
 
 ## Actual behavior
 
-Describe what happens instead.
+What happened instead?
 
 ## Logs and screenshots
 
-Include relevant logs and screenshots, if available. To read GNOME Shell logs from the current session:
+Include the relevant errors or screenshots, with personal information removed. To read GNOME Shell logs for the current boot, run the following command.
 
-```bash
-journalctl --user -b _COMM=gnome-shell
+```sh
+journalctl -b _COMM=gnome-shell
 ```
 
-Remove personal information before sharing logs. Report security vulnerabilities privately; see SECURITY.md.
+See the [troubleshooting guide](https://github.com/0ry0n/Resource_Monitor/blob/HEAD/SUPPORT.md) for help finding versions and logs.

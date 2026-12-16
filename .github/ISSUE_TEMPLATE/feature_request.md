@@ -1,23 +1,18 @@
 ---
 name: Feature request
 about: Suggest an improvement to Resource Monitor
-title: "[Feature]: "
+title: "[Feature] "
 labels: enhancement
-assignees:
 ---
 
-## Problem
+## What would you like to do?
 
-Describe the task or problem this change would help with.
+Describe the task or problem this feature would help with.
 
-## Proposed behavior
+## Suggested change
 
-Describe how the feature should work and where it should appear.
+Explain how the change would help. For interface changes, describe where the feature would appear. Include an example, screenshot or mockup if useful.
 
 ## Alternatives
 
-Describe any alternatives or workarounds considered.
-
-## Additional context
-
-Include examples, screenshots or mockups if they help explain the request.
+What other approaches have you considered? Describe any workarounds you use today and their limitations.

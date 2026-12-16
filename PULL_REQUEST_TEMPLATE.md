@@ -1,18 +1,16 @@
 ## Summary
 
-Describe the problem and the resulting behavior. Link related issues where applicable.
+Describe the problem and what changes for users. Link related issues and include screenshots for visible changes.
 
-## Validation
+## Testing
 
-- Shexli result:
-- GNOME Shell versions checked:
+- GNOME Shell versions tested:
+- Results of `make test` and `make validate`, where applicable:
 - Functional checks performed:
-- Known limitations:
+- Known limitations or checks you could not run:
 
-## Documentation and translations
+## Before submitting
 
-- [ ] Updated the documentation and changelog where needed.
+- [ ] Targeted the `develop` branch.
+- [ ] Updated documentation and the changelog where needed.
 - [ ] Updated affected interface strings and translation catalogs where needed.
-- [ ] Included screenshots for visible interface changes, where applicable.
-
-Open this pull request against `develop`.

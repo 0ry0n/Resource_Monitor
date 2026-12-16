@@ -1,0 +1,1 @@
+shexli @ https://gitlab.gnome.org/api/v4/projects/2878/repository/archive.tar.gz?sha=6eb6c127bccf02dfb61f3593bc4a8340de113d03&path=shexli#subdirectory=shexli&sha256=4adb21c381b0345925fef1c230a3ab4c10bbd91d37e586041dedc579d17b6852

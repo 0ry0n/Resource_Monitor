@@ -2,25 +2,49 @@ name: Validate
 
 on:
   push:
+    branches: ['**']
+    # Release calls this workflow for numeric tags, so a separate push run would duplicate it.
+    tags-ignore: ['[0-9]+']
   pull_request:
+  workflow_call:
+    inputs:
+      upload:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
-
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
-      - name: Install packaging tools and Shexli
+      - name: Install build and test dependencies
         run: |
-          sudo apt-get update && sudo apt-get install -y zip gettext
-          python -m pip install --upgrade --index-url https://pypi.org/simple shexli
+          sudo apt-get update
+          sudo apt-get install -y zip gettext gjs libglib2.0-bin
+          python -m pip install -r requirements-dev.txt
 
-      - name: Check release ZIP with Shexli
+      - name: Test runtime, settings and translations
+        run: make test
+
+      - name: Build and validate the ZIP with Shexli
         run: make validate
+
+      - name: Upload the validated ZIP
+        uses: actions/upload-artifact@v7
+        if: inputs.upload
+        with:
+          name: Resource_Monitor
+          path: build/Resource_Monitor@Ory0n.zip
+          if-no-files-found: error

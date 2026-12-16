@@ -1,318 +1,153 @@
-import Gio from "gi://Gio";
-import Gtk from "gi://Gtk?version=4.0";
-import Gdk from "gi://Gdk?version=4.0";
-import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
+import Gtk from 'gi://Gtk?version=4.0';
+import Gdk from 'gi://Gdk?version=4.0';
 
-export {
-  executeCommand,
-  loadFile,
-} from "../runtime/io.js";
-export { parseSettingsArray } from "../utils/settings.js";
+import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-export function replaceSignalHandler(widget, propertyName, signalName, callback) {
-  if (widget[propertyName]) {
-    widget.disconnect(widget[propertyName]);
-  }
+import {parseColorEntry} from '../common.js';
 
-  widget[propertyName] = widget.connect(signalName, callback);
-}
+export function makeColors(settings, key, list, addButton) {
+    const entries = settings.get_strv(key).map(raw => ({raw, rule: parseColorEntry(raw)}));
+    const save = () =>
+        settings.set_strv(
+            key,
+            entries.map(entry => entry.raw)
+        );
 
-export function connectSpinButton(settings, settingsName, element) {
-  settings.bind(settingsName, element, "value", Gio.SettingsBindFlags.DEFAULT);
-}
+    function addRow(entry) {
+        const {threshold, red, green, blue} = entry.rule;
+        const row = new Gtk.ListBoxRow();
+        const box = new Gtk.Box({spacing: 8, valign: Gtk.Align.CENTER});
+        const preview = new Gtk.Label();
+        preview.add_css_class('resource-monitor-threshold-preview');
+        const input = new Gtk.Entry({
+            input_purpose: Gtk.InputPurpose.NUMBER,
+            text: String(threshold),
+            width_chars: 7,
+            margin_end: 8,
+        });
+        const color = new Gtk.ColorButton({
+            rgba: new Gdk.RGBA({red, green, blue, alpha: 1}),
+            margin_end: 8,
+        });
+        const remove = new Gtk.Button({
+            icon_name: 'resource-monitor-delete-symbolic',
+            tooltip_text: _('Remove Threshold'),
+        });
 
-export function connectComboBox(settings, settingsName, element) {
-  settings.bind(
-    settingsName,
-    element,
-    "active-id",
-    Gio.SettingsBindFlags.DEFAULT
-  );
-}
-
-export function connectSwitchButton(settings, settingsName, element) {
-  settings.bind(settingsName, element, "active", Gio.SettingsBindFlags.DEFAULT);
-}
-
-function _parseColorEntry(colorEntry, separator = " ") {
-  if (typeof colorEntry !== "string") {
-    return null;
-  }
-
-  const parts = colorEntry.split(separator);
-  if (parts.length !== 4) {
-    return null;
-  }
-
-  const [threshold, red, green, blue] = parts.map(Number);
-  if (
-    !Number.isFinite(threshold) ||
-    !Number.isFinite(red) ||
-    !Number.isFinite(green) ||
-    !Number.isFinite(blue)
-  ) {
-    return null;
-  }
-
-  return { threshold, red, green, blue };
-}
-
-function _formatColorEntry({ threshold, red, green, blue }, separator = " ") {
-  return `${threshold}${separator}${red}${separator}${green}${separator}${blue}`;
-}
-
-function _sanitizeAndSortColorEntries(colorsArray, separator = " ") {
-  return colorsArray
-    .map((colorEntry) => _parseColorEntry(colorEntry, separator))
-    .filter(Boolean)
-    .sort((first, second) => first.threshold - second.threshold);
-}
-
-function _rgbaToHex(rgba) {
-  const red = Math.round(rgba.red * 255);
-  const green = Math.round(rgba.green * 255);
-  const blue = Math.round(rgba.blue * 255);
-  return `#${red.toString(16).padStart(2, "0")}${green
-    .toString(16)
-    .padStart(2, "0")}${blue.toString(16).padStart(2, "0")}`;
-}
-
-function _setPreviewMarkup(label, rgba) {
-  label.set_markup(
-    `<span foreground="${_rgbaToHex(rgba)}">${_("Preview")}</span>`
-  );
-}
-
-export function makeColorRow(
-  settings,
-  settingsName,
-  listbox,
-  separator = " ",
-  text = "0.0",
-  red = 224 / 255,
-  green = 27 / 255,
-  blue = 36 / 255,
-  alpha = 1.0
-) {
-  const row = new Gtk.ListBoxRow();
-  const box = new Gtk.Box({
-    orientation: Gtk.Orientation.HORIZONTAL,
-    spacing: 8,
-    valign: Gtk.Align.CENTER,
-  });
-
-  const preview = new Gtk.Label({
-    valign: Gtk.Align.CENTER,
-    use_markup: true,
-  });
-  preview.add_css_class("resource-monitor-threshold-preview");
-  _setPreviewMarkup(preview, new Gdk.RGBA({ red, green, blue, alpha }));
-  box.append(preview);
-
-  box.append(
-    new Gtk.Label({
-      label: _("Above"),
-      hexpand: true,
-      halign: Gtk.Align.START,
-    })
-  );
-
-  let colorButton = null;
-  const updateColorSetting = (thresholdText, rgba) => {
-    const index = row.get_index();
-    let colorsArray = settings.get_strv(settingsName);
-
-    if (index >= 0 && index < colorsArray.length) {
-      colorsArray[index] = _formatColorEntry(
-        {
-          threshold: Number.parseFloat(thresholdText) || 0,
-          red: rgba.red,
-          green: rgba.green,
-          blue: rgba.blue,
-        },
-        separator
-      );
-      settings.set_strv(settingsName, colorsArray);
-    }
-  };
-
-  const entry = new Gtk.Entry({
-    input_purpose: Gtk.InputPurpose.NUMBER,
-    text,
-    width_chars: 7,
-    margin_end: 8,
-  });
-  entry.connect("changed", (widget) => {
-    if (colorButton) {
-      updateColorSetting(widget.text, colorButton.get_rgba());
-    }
-  });
-  box.append(entry);
-
-  colorButton = new Gtk.ColorButton({
-    rgba: new Gdk.RGBA({ red, green, blue, alpha }),
-    margin_end: 8,
-  });
-  colorButton.connect("color-set", (widget) => {
-    const rgba = widget.get_rgba();
-    _setPreviewMarkup(preview, rgba);
-    updateColorSetting(entry.text, rgba);
-  });
-  box.append(colorButton);
-
-  const deleteButton = new Gtk.Button({
-    icon_name: "resource-monitor-delete-symbolic",
-    tooltip_text: _("Remove Threshold"),
-  });
-  deleteButton.connect("clicked", () => {
-    const index = row.get_index();
-    let colorsArray = settings.get_strv(settingsName);
-
-    if (index >= 0 && index < colorsArray.length) {
-      listbox.remove(row);
-      colorsArray.splice(index, 1);
-      settings.set_strv(settingsName, colorsArray);
-    }
-  });
-  box.append(deleteButton);
-
-  row.child = box;
-  listbox.append(row);
-
-  return `${text}${separator}${red}${separator}${green}${separator}${blue}`;
-}
-
-export function makeColors(
-  settings,
-  settingsName,
-  listBox,
-  addButton,
-  separator = " "
-) {
-  const sortedColorEntries = _sanitizeAndSortColorEntries(
-    settings.get_strv(settingsName),
-    separator
-  );
-  const colorsArray = sortedColorEntries.map((entry) =>
-    _formatColorEntry(entry, separator)
-  );
-
-  settings.set_strv(settingsName, colorsArray);
-
-  for (const { threshold, red, green, blue } of sortedColorEntries) {
-    makeColorRow(
-      settings,
-      settingsName,
-      listBox,
-      separator,
-      `${threshold}`,
-      red,
-      green,
-      blue
-    );
-  }
-
-  addButton.connect("clicked", () => {
-    let nextColors = settings.get_strv(settingsName);
-    nextColors.push(makeColorRow(settings, settingsName, listBox, separator));
-    settings.set_strv(settingsName, nextColors);
-  });
-}
-
-export function createLabelFactory(getTextCallback) {
-  const factory = new Gtk.SignalListItemFactory();
-
-  factory.connect("setup", (factoryObject, listItem) => {
-    const label = new Gtk.Label({ halign: Gtk.Align.START });
-    listItem.set_child(label);
-  });
-
-  factory.connect("bind", (factoryObject, listItem) => {
-    const item = listItem.get_item();
-    const label = listItem.get_child();
-    label.set_text(getTextCallback(item));
-  });
-
-  return factory;
-}
-
-export function makeThermalColumnView(view, type, onToggle) {
-  const model = new Gio.ListStore({ item_type: type });
-  const selection = new Gtk.NoSelection({ model });
-  view.set_model(selection);
-
-  const deviceCol = new Gtk.ColumnViewColumn({
-    title: _("Device"),
-    factory: createLabelFactory((item) => item.device),
-    resizable: true,
-  });
-  view.append_column(deviceCol);
-
-  const nameCol = new Gtk.ColumnViewColumn({
-    title: _("Name"),
-    factory: createLabelFactory((item) => item.name),
-    resizable: true,
-  });
-  if (typeof nameCol.set_expand === "function") {
-    nameCol.set_expand(true);
-  } else if ("expand" in nameCol) {
-    nameCol.expand = true;
-  }
-  view.append_column(nameCol);
-
-  const monitorFactory = new Gtk.SignalListItemFactory();
-  monitorFactory.connect("setup", (factoryObject, listItem) => {
-    const toggle = new Gtk.CheckButton({ halign: Gtk.Align.CENTER });
-    listItem.set_child(toggle);
-  });
-
-  monitorFactory.connect("bind", (factoryObject, listItem) => {
-    const item = listItem.get_item();
-    const toggle = listItem.get_child();
-    toggle.set_active(item.monitor);
-
-    replaceSignalHandler(
-      toggle,
-      "_resourceMonitorToggleHandlerId",
-      "toggled",
-      (toggleButton) => {
-        const [found, index] = model.find(item);
-        if (found) {
-          item.monitor = toggleButton.active;
-          model.splice(index, 1, [item]);
-          onToggle?.(item, index, model);
+        function showPreview() {
+            const rgba = color.get_rgba();
+            const hex = [rgba.red, rgba.green, rgba.blue]
+                .map(c =>
+                    Math.round(c * 255)
+                        .toString(16)
+                        .padStart(2, '0')
+                )
+                .join('');
+            preview.set_markup(`<span foreground="#${hex}">${_('Preview')}</span>`);
         }
-      }
-    );
-  });
 
-  monitorFactory.connect("unbind", (factoryObject, listItem) => {
-    const toggle = listItem.get_child();
-    if (toggle?._resourceMonitorToggleHandlerId) {
-      toggle.disconnect(toggle._resourceMonitorToggleHandlerId);
-      toggle._resourceMonitorToggleHandlerId = null;
+        function update() {
+            const value = Number(input.text);
+            // Leave the saved rule intact while the user is typing an incomplete number.
+            if (!input.text.trim() || !Number.isFinite(value)) {
+                return;
+            }
+            const rgba = color.get_rgba();
+            entry.raw = [value, rgba.red, rgba.green, rgba.blue].join(' ');
+            save();
+        }
+
+        showPreview();
+        input.connect('changed', update);
+        color.connect('color-set', () => {
+            showPreview();
+            update();
+        });
+        remove.connect('clicked', () => {
+            entries.splice(entries.indexOf(entry), 1);
+            list.remove(row);
+            save();
+        });
+
+        box.append(preview);
+        box.append(
+            new Gtk.Label({
+                label: _('Above'),
+                hexpand: true,
+                halign: Gtk.Align.START,
+            })
+        );
+        box.append(input);
+        box.append(color);
+        box.append(remove);
+        row.child = box;
+        list.append(row);
     }
-  });
 
-  const monitorCol = new Gtk.ColumnViewColumn({
-    title: _("Monitor"),
-    factory: monitorFactory,
-    resizable: true,
-  });
-  if (typeof monitorCol.set_fixed_width === "function") {
-    monitorCol.set_fixed_width(110);
-  } else if ("fixed_width" in monitorCol) {
-    monitorCol.fixed_width = 110;
-  }
-  view.append_column(monitorCol);
-
-  return model;
+    // Sort the visible rows only. Preserve unedited entries and their stored order.
+    entries
+        .filter(e => e.rule)
+        .sort((a, b) => a.rule.threshold - b.rule.threshold)
+        .forEach(addRow);
+    addButton.connect('clicked', () => {
+        const raw = [0, 224 / 255, 27 / 255, 36 / 255].join(' ');
+        const entry = {raw, rule: parseColorEntry(raw)};
+        entries.push(entry);
+        addRow(entry);
+        save();
+    });
 }
 
-export function saveArrayToSettings(model, settings, key) {
-  const array = [];
-  for (let iter = 0; iter < model.get_n_items(); iter++) {
-    array.push(model.get_item(iter).getFormattedString());
-  }
-  settings.set_strv(key, array);
+// GTK reuses cells. Create widgets once in setup and populate them on each bind.
+// Signal handlers must look up the current item, which can be null during teardown.
+export function addTextColumn(view, title, field, expand = false) {
+    const factory = new Gtk.SignalListItemFactory();
+    factory.connect('setup', (_factory, row) =>
+        row.set_child(new Gtk.Label({halign: Gtk.Align.START}))
+    );
+    factory.connect('bind', (_factory, row) => row.get_child().set_text(row.get_item()[field]));
+    view.append_column(new Gtk.ColumnViewColumn({title, factory, resizable: true, expand}));
+}
+
+export function addNameColumn(view) {
+    const factory = new Gtk.SignalListItemFactory();
+    factory.connect('setup', (_factory, row) => {
+        const entry = new Gtk.Entry();
+        entry.connect('notify::text', () => row.get_item()?.edit('displayName', entry.text));
+        row.set_child(entry);
+    });
+    factory.connect('bind', (_factory, row) => {
+        row.get_child().text = row.get_item().displayName;
+    });
+    view.append_column(
+        new Gtk.ColumnViewColumn({
+            title: _('Display Name'),
+            factory,
+            resizable: true,
+            expand: true,
+        })
+    );
+}
+
+export function addToggleColumn(view, title, field, sensitive = null) {
+    const factory = new Gtk.SignalListItemFactory();
+    factory.connect('setup', (_factory, row) => {
+        const toggle = new Gtk.CheckButton({halign: Gtk.Align.CENTER});
+        toggle.connect('toggled', () => row.get_item()?.edit(field, toggle.active));
+        row.set_child(toggle);
+    });
+    factory.connect('bind', (_factory, row) => {
+        const item = row.get_item();
+        const toggle = row.get_child();
+        toggle.active = item[field];
+        toggle.sensitive = sensitive ? sensitive(item) : true;
+    });
+    view.append_column(
+        new Gtk.ColumnViewColumn({
+            title,
+            factory,
+            resizable: true,
+            fixed_width: 110,
+        })
+    );
 }

@@ -7,12 +7,30 @@ Releases use integer version names and do not follow Semantic Versioning. GNOME 
 
 ## [Unreleased]
 
+### Changed
+
+- Left-click now opens the first available app among GNOME System Monitor, Resources and GNOME Usage. You can also choose an installed app or a custom command.
+- CPU, disk and GPU readings update asynchronously. Related indicators share readings, and GPU detection runs once per preferences window.
+- Changing the order or position of icons keeps the existing panel items in place.
+- Preferences use native controls and the same numeric limits as the settings schema.
+
+### Fixed
+
+- Stop pending updates when a panel disappears or the extension is disabled. Stop GPU queries when monitoring is turned off and limit NVIDIA commands to five seconds.
+- Keep available GPU readings when another source fails or NVIDIA memory data is missing.
+- Hide disk icons until a device is selected. Show `--` for unmounted paths and keep separate readings for each mount point.
+- Preserve device selections and color thresholds when opening preferences, rescanning disks or editing a different device.
+- Close populated device lists safely and avoid creating an unused menu for the panel indicator.
+- Find CPU temperature sensors after a reboot without rewriting saved preferences.
+- Show a single low-memory notification across multiple panels.
+- Avoid counting guest CPU time twice on virtual machines.
+
 ## [30] - 2026-11-12
 
 ### Changed
 
 - Replaced the custom translation script with GNU gettext commands.
-- Made the latest official PyPI release of Shexli the only automated check in the validation and release workflows.
+- Used Shexli to check packages in the validation and release workflows.
 - Standardized documentation, interface wording and translations.
 - Kept the Resource Monitor name unchanged in all translations.
 

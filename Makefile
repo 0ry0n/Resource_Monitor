@@ -1,23 +1,39 @@
 UUID := Resource_Monitor@Ory0n
-.DEFAULT_GOAL := package
 BUILD_DIR := build
 STAGING_DIR := $(BUILD_DIR)/package
 PACKAGE_PATH := $(BUILD_DIR)/$(UUID).zip
 POT_FILE := po/$(UUID).pot
-LANGS := $(shell sed -e 's/\#.*//' -e '/^[[:space:]]*$$/d' po/LINGUAS)
-JS_FILES := $(sort $(shell find $(UUID) -type f -name '*.js'))
+LANGS := $(shell sed 's/\#.*//' po/LINGUAS)
+JS_FILES := $(wildcard $(UUID)/*.js $(UUID)/*/*.js)
 SHEXLI ?= shexli
-PYTHON ?= python3
 
-.PHONY: clean package install validate pot po-update
+.PHONY: package install clean test validate pot po-update format
+
+# Stage only installed files. The ZIP root must contain extension.js and metadata.json.
+package:
+	rm -rf "$(STAGING_DIR)"
+	mkdir -p "$(STAGING_DIR)"
+	cp LICENSE "$(STAGING_DIR)/"
+	cd $(UUID) && cp -r --parents *.js */*.js *.css metadata.json schemas/*.gschema.xml \
+		icons/hicolor icons/COPYING-CC0.txt icons/README.md "../$(STAGING_DIR)/"
+	@set -e; for lang in $(LANGS); do \
+		mkdir -p "$(STAGING_DIR)/locale/$$lang/LC_MESSAGES"; \
+		msgfmt --check --output-file="$(STAGING_DIR)/locale/$$lang/LC_MESSAGES/$(UUID).mo" "po/$$lang.po"; \
+	done
+	rm -f "$(PACKAGE_PATH)"
+	cd "$(STAGING_DIR)" && zip -qr "../$(UUID).zip" .
+
+install: package
+	gnome-extensions install --force "$(PACKAGE_PATH)"
 
 clean:
-	rm -rf $(BUILD_DIR)
-	rm -f $(UUID)/schemas/gschemas.compiled
+	rm -rf "$(BUILD_DIR)"
+	rm -f "$(UUID)/schemas/gschemas.compiled"
 
+# Keep source filenames in the catalogs without rewriting references when lines move.
 pot:
 	xgettext --from-code=UTF-8 --language=JavaScript --keyword=_ --add-comments=Translators: \
-		--package-name=Resource_Monitor \
+		--add-location=file --package-name=Resource_Monitor \
 		--msgid-bugs-address=https://github.com/0ry0n/Resource_Monitor/issues \
 		--output=$(POT_FILE) $(JS_FILES)
 
@@ -26,23 +42,20 @@ po-update: pot
 		msgmerge --update --backup=none "po/$$lang.po" "$(POT_FILE)"; \
 	done
 
-package:
-	rm -rf "$(STAGING_DIR)"
-	mkdir -p "$(STAGING_DIR)/schemas" "$(STAGING_DIR)/icons"
-	cp $(UUID)/*.js $(UUID)/*.css $(UUID)/metadata.json LICENSE "$(STAGING_DIR)/"
-	cp -r $(UUID)/panel $(UUID)/prefs $(UUID)/runtime $(UUID)/services $(UUID)/utils "$(STAGING_DIR)/"
-	cp $(UUID)/schemas/*.gschema.xml "$(STAGING_DIR)/schemas/"
-	cp -r $(UUID)/icons/hicolor $(UUID)/icons/COPYING-CC0.txt $(UUID)/icons/README.md "$(STAGING_DIR)/icons/"
-	@set -e; for lang in $(LANGS); do \
-		mkdir -p "$(STAGING_DIR)/locale/$$lang/LC_MESSAGES"; \
-		msgfmt --output-file="$(STAGING_DIR)/locale/$$lang/LC_MESSAGES/$(UUID).mo" "po/$$lang.po"; \
-	done
-	rm -f "$(PACKAGE_PATH)"
-	cd "$(STAGING_DIR)" && zip -qr "../$(UUID).zip" .
+format:
+	npx --yes prettier@3.7.4 --write .
 
-install: package
-	gnome-extensions install --force "$(PACKAGE_PATH)"
+# Use the checkout's schema even if a different release is installed.
+test:
+	mkdir -p "$(BUILD_DIR)/test-schemas"
+	glib-compile-schemas --strict --targetdir="$(BUILD_DIR)/test-schemas" $(UUID)/schemas
+	GSETTINGS_SCHEMA_DIR="$(BUILD_DIR)/test-schemas" gjs -m tests/runtime.js
+	@set -e; for lang in $(LANGS); do msgfmt --check -o /dev/null "po/$$lang.po"; done
 
+# Check the packaged files and keep the full report available for diagnostics.
 validate: package
 	$(SHEXLI) "$(abspath $(PACKAGE_PATH))" --format json > "$(BUILD_DIR)/shexli.json"
-	@$(PYTHON) -c 'import json, sys; r = json.load(open(sys.argv[1])); print(json.dumps(r["summary"], indent=2)); [print(f["rule_id"], f["severity"], f["message"], f["evidence"]) for f in r["findings"]]; sys.exit(r["summary"]["status"] != "clean" or bool(r["findings"]))' "$(BUILD_DIR)/shexli.json"
+	@python3 -c 'import json, sys; report = json.load(sys.stdin); \
+		print("Package validation:", report["summary"]["status"]); \
+		print(*report["findings"], sep="\n"); \
+		sys.exit(report["summary"]["status"] != "clean" or bool(report["findings"]))' < "$(BUILD_DIR)/shexli.json"

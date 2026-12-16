@@ -3,61 +3,62 @@ name: Release
 on:
   workflow_dispatch:
   push:
-    tags:
-      - "[0-9]+"
+    tags: ['[0-9]+']
+
+permissions:
+  contents: read
 
 jobs:
+  build:
+    uses: ./.github/workflows/validate.yml
+    with:
+      upload: true
+
+  # Manual branch runs produce a ZIP. Only tag runs can publish it.
   release:
+    needs: build
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: write
-
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/checkout@v6
         with:
-          python-version: '3.12'
+          persist-credentials: false
 
-      - name: Install packaging tools and Shexli
+      # Publish the exact artifact that passed validation, without rebuilding it.
+      - name: Download the validated ZIP
+        uses: actions/download-artifact@v8
+        with:
+          name: Resource_Monitor
+          path: build
+
+      - name: Extract release notes from the changelog
+        shell: python
         run: |
-          sudo apt-get update && sudo apt-get install -y zip gettext
-          python -m pip install --upgrade --index-url https://pypi.org/simple shexli
-
-      - name: Build and check release ZIP with Shexli
-        run: make validate
-
-      - name: Prepare release notes
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          python - <<'PY'
           import json
           import os
           import re
           from pathlib import Path
 
-          version = json.loads(Path("Resource_Monitor@Ory0n/metadata.json").read_text())["version-name"]
-          if os.environ["GITHUB_REF_NAME"] != version:
-              raise SystemExit("The release tag must match metadata.json version-name")
+          tag = os.environ["GITHUB_REF_NAME"]
+          metadata = json.loads(Path("Resource_Monitor@Ory0n/metadata.json").read_text())
+          if not tag.isdecimal() or metadata.get("version-name", tag) != tag:
+              raise SystemExit("Expected an integer release tag matching the extension version")
+
+          heading = rf"^## \[{tag}\] - \d{{4}}-\d{{2}}-\d{{2}}$"
           changelog = Path("CHANGELOG.md").read_text()
-          match = re.search(rf"^## \[{re.escape(version)}\] - \d{{4}}-\d{{2}}-\d{{2}}\n(.*?)(?=^## |\Z)", changelog, re.M | re.S)
+          # Stop at the next release heading or the comparison links at the end.
+          match = re.search(heading + r"(.*?)(?=^## |^\[Unreleased\]:|\Z)", changelog, re.M | re.S)
           if not match or not match[1].strip():
-              raise SystemExit("The release must have a dated changelog entry with release notes")
+              raise SystemExit(f"Missing dated release notes for {tag}")
           Path("build/release-notes.md").write_text(match[1].strip() + "\n")
-          PY
 
-      - name: Upload package
-        uses: actions/upload-artifact@v4
-        with:
-          name: Resource_Monitor
-          path: build/Resource_Monitor@Ory0n.zip
-
-      - name: Create GitHub release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+      - name: Publish the GitHub release
+        uses: softprops/action-gh-release@v3
         with:
           name: Resource Monitor ${{ github.ref_name }}
           body_path: build/release-notes.md
           files: build/Resource_Monitor@Ory0n.zip
+          fail_on_unmatched_files: true

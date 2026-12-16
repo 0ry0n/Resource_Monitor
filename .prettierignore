@@ -1,0 +1,8 @@
+*
+!*/
+!*.js
+!*.css
+!*.json
+
+build/
+.venv/

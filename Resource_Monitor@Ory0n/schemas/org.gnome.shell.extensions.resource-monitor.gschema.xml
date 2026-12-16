@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="Resource_Monitor@Ory0n">
     <schema id="org.gnome.shell.extensions.resource-monitor" path="/org/gnome/shell/extensions/resource-monitor/">
+        <!-- Shared panel settings, click actions and resource order. -->
         <key name="refreshtime" type="i">
             <default>2</default>
             <range min="1" max="60"/>
@@ -23,9 +24,9 @@
             <description>Chooses whether data unit scaling uses SI powers of 1000 or IEC powers of 1024.</description>
         </key>
         <key name="leftclickstatus" type="s">
-            <default>"gnome-system-monitor"</default>
+            <default>"auto"</default>
             <summary>Left-click action</summary>
-            <description>Desktop file or command executed when the indicator is left-clicked.</description>
+            <description>Automatically choose an installed system monitor, open a selected application, or run a custom command.</description>
         </key>
         <key name="customleftclickstatus" type="s">
             <default>"custom-program"</default>
@@ -57,6 +58,7 @@
             <summary>Resource order</summary>
             <description>Stores the order of resources displayed by the extension.</description>
         </key>
+        <!-- CPU metrics have separate switches but share one panel group. -->
         <key name="cpustatus" type="b">
             <default>true</default>
             <summary>Show CPU usage</summary>
@@ -158,6 +160,7 @@
             <summary>Load average color thresholds</summary>
             <description>Stores threshold and color rules applied to load average values.</description>
         </key>
+        <!-- RAM and swap use matching key suffixes for the shared memory preferences page. -->
         <key name="ramstatus" type="b">
             <default>true</default>
             <summary>Show RAM usage</summary>
@@ -274,6 +277,7 @@
             <summary>Swap alert threshold</summary>
             <description>Minimum available swap percentage before a low-memory notification is shown.</description>
         </key>
+        <!-- Disk activity is tracked by device and space by mount point. -->
         <key name="diskshowdevicename" type="b">
             <default>false</default>
             <summary>Show disk display names</summary>
@@ -378,6 +382,7 @@
             <summary>Configured disk devices</summary>
             <description>Stores the disk devices enabled for throughput or space monitoring.</description>
         </key>
+        <!-- Ethernet and Wi-Fi share the throughput unit and scale. -->
         <key name="netautohidestatus" type="b">
             <default>true</default>
             <summary>Auto-hide inactive network entries</summary>
@@ -457,6 +462,7 @@
             <summary>Wi-Fi color thresholds</summary>
             <description>Stores threshold and color rules applied to Wi-Fi throughput values.</description>
         </key>
+        <!-- CPU and GPU sensors share the temperature unit but have independent selections. -->
         <key name="thermaltemperatureunit" type="s">
             <default>"c"</default>
             <summary>Temperature unit</summary>
@@ -536,6 +542,7 @@
             <summary>Configured GPU temperature sensors</summary>
             <description>Stores the GPU devices enabled for temperature monitoring.</description>
         </key>
+        <!-- GPU usage and memory share a device list. Temperature uses the sensor list above. -->
         <key name="gpustatus" type="b">
             <default>false</default>
             <summary>Show GPU usage</summary>
