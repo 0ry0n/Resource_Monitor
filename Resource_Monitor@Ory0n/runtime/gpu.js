@@ -1,9 +1,4 @@
-import {
-    convertTemperature,
-    convertValueToUnit,
-    getBaseStorageUnit,
-    getDataScaleFactor,
-} from './metrics.js';
+import {convertTemperature, convertValueToUnit, getDataScaleFactor} from './metrics.js';
 
 const BYTES_PER_MIB = 1024 * 1024;
 
@@ -26,7 +21,7 @@ export function buildGpuDisplay(raw, options) {
     } = raw;
 
     let memoryValue = null;
-    let memoryUnit = getBaseStorageUnit(memoryScaleBase);
+    let memoryUnit = '';
 
     if (
         Number.isFinite(memoryTotalBytes) &&

@@ -29,7 +29,7 @@
             <description>Automatically choose an installed system monitor, open a selected application, or run a custom command.</description>
         </key>
         <key name="customleftclickstatus" type="s">
-            <default>"custom-program"</default>
+            <default>""</default>
             <summary>Custom left-click command</summary>
             <description>Stores the custom command shown in preferences for the left-click action.</description>
         </key>
@@ -82,12 +82,12 @@
             <description>Chooses whether CPU usage is rounded to the selected decimal places or rounded down to a fixed step.</description>
         </key>
         <key name="cpurenderstep" type="i">
-            <default>1</default>
+            <default>5</default>
             <summary>CPU rounding step</summary>
             <description>Step size used when CPU usage is shown in step mode.</description>
         </key>
         <key name="cpucolors" type="as">
-            <default>["65 0.9647058844566345 0.8274509906768799 0.1764705926179886", "80 1 0.47058823704719543 0", "92 0.8784313797950745 0.10588235408067703 0.1411764770746231"]</default>
+            <default>["75 0.965 0.827 0.176", "90 1 0.471 0", "95 0.878 0.106 0.141"]</default>
             <summary>CPU usage color thresholds</summary>
             <description>Stores threshold and color rules applied to CPU usage values.</description>
         </key>
@@ -173,7 +173,7 @@
             <description>Reserved width in pixels for the RAM label. A value of 0 adjusts the width to the content.</description>
         </key>
         <key name="ramdecimals" type="i">
-            <default>1</default>
+            <default>0</default>
             <range min="0" max="3"/>
             <summary>RAM decimal places</summary>
             <description>Controls the number of decimal places shown for RAM values.</description>
@@ -184,12 +184,12 @@
             <description>Chooses whether RAM values are rounded to the selected decimal places or rounded down to a fixed step.</description>
         </key>
         <key name="ramrenderstep" type="i">
-            <default>1</default>
+            <default>5</default>
             <summary>RAM rounding step</summary>
             <description>Step size used when RAM values are shown in step mode.</description>
         </key>
         <key name="ramcolors" type="as">
-            <default>["65 0.9647058844566345 0.8274509906768799 0.1764705926179886", "80 1 0.47058823704719543 0", "92 0.8784313797950745 0.10588235408067703 0.1411764770746231"]</default>
+            <default>["75 0.965 0.827 0.176", "85 1 0.471 0", "90 0.878 0.106 0.141"]</default>
             <summary>RAM color thresholds</summary>
             <description>Stores threshold and color rules applied to RAM values.</description>
         </key>
@@ -261,7 +261,7 @@
             <description>Text shown before the disk I/O pressure value. Leave empty to hide it.</description>
         </key>
         <key name="pressuremeasurement" type="s">
-            <default>"interval"</default>
+            <default>"avg10"</default>
             <summary>Pressure measurement</summary>
             <description>Chooses whether pressure is measured over the last refresh interval or taken from the kernel's 10-second average.</description>
         </key>
@@ -288,17 +288,17 @@
             <description>Step size used when pressure is shown in step render mode.</description>
         </key>
         <key name="pressurememorycolors" type="as">
-            <default>["1 0.9647058844566345 0.8274509906768799 0.1764705926179886", "10 1 0.47058823704719543 0", "25 0.8784313797950745 0.10588235408067703 0.1411764770746231"]</default>
+            <default>["1 0.965 0.827 0.176", "10 1 0.471 0", "25 0.878 0.106 0.141"]</default>
             <summary>Memory pressure color thresholds</summary>
             <description>Stores threshold and color rules applied to memory pressure.</description>
         </key>
         <key name="pressurecpucolors" type="as">
-            <default>["10 0.9647058844566345 0.8274509906768799 0.1764705926179886", "30 1 0.47058823704719543 0", "60 0.8784313797950745 0.10588235408067703 0.1411764770746231"]</default>
+            <default>["10 0.965 0.827 0.176", "30 1 0.471 0", "60 0.878 0.106 0.141"]</default>
             <summary>CPU pressure color thresholds</summary>
             <description>Stores threshold and color rules applied to CPU pressure.</description>
         </key>
         <key name="pressureiocolors" type="as">
-            <default>["5 0.9647058844566345 0.8274509906768799 0.1764705926179886", "20 1 0.47058823704719543 0", "40 0.8784313797950745 0.10588235408067703 0.1411764770746231"]</default>
+            <default>["5 0.965 0.827 0.176", "20 1 0.471 0", "40 0.878 0.106 0.141"]</default>
             <summary>Disk pressure color thresholds</summary>
             <description>Stores threshold and color rules applied to I/O pressure.</description>
         </key>
@@ -314,7 +314,7 @@
             <description>Reserved width in pixels for the swap label. A value of 0 adjusts the width to the content.</description>
         </key>
         <key name="swapdecimals" type="i">
-            <default>1</default>
+            <default>0</default>
             <range min="0" max="3"/>
             <summary>Swap decimal places</summary>
             <description>Controls the number of decimal places shown for swap values.</description>
@@ -325,17 +325,17 @@
             <description>Chooses whether swap values are rounded to the selected decimal places or rounded down to a fixed step.</description>
         </key>
         <key name="swaprenderstep" type="i">
-            <default>1</default>
+            <default>5</default>
             <summary>Swap rounding step</summary>
             <description>Step size used when swap values are shown in step mode.</description>
         </key>
         <key name="swapcolors" type="as">
-            <default>["65 0.9647058844566345 0.8274509906768799 0.1764705926179886", "80 1 0.47058823704719543 0", "92 0.8784313797950745 0.10588235408067703 0.1411764770746231"]</default>
+            <default>["75 0.965 0.827 0.176", "85 1 0.471 0", "90 0.878 0.106 0.141"]</default>
             <summary>Swap color thresholds</summary>
             <description>Stores threshold and color rules applied to swap values.</description>
         </key>
         <key name="swapunit" type="s">
-            <default>"numeric"</default>
+            <default>"perc"</default>
             <summary>Swap display mode</summary>
             <description>Chooses whether swap is shown as a numeric value or percentage.</description>
         </key>
@@ -399,7 +399,7 @@
             <description>Stores threshold and color rules applied to disk throughput values.</description>
         </key>
         <key name="diskstatsmode" type="s">
-            <default>"multiple"</default>
+            <default>"single"</default>
             <summary>Disk activity display mode</summary>
             <description>Chooses whether disk throughput is shown in single or multiple-value mode.</description>
         </key>
@@ -420,7 +420,7 @@
             <description>Reserved width in pixels for disk space values. A value of 0 adjusts the width to the content.</description>
         </key>
         <key name="diskspacedecimals" type="i">
-            <default>1</default>
+            <default>0</default>
             <range min="0" max="3"/>
             <summary>Disk space decimal places</summary>
             <description>Controls the number of decimal places shown for disk space values.</description>
@@ -431,12 +431,12 @@
             <description>Chooses whether disk space values are rounded to the selected decimal places or rounded down to a fixed step.</description>
         </key>
         <key name="diskspacerenderstep" type="i">
-            <default>1</default>
+            <default>5</default>
             <summary>Disk space rounding step</summary>
             <description>Step size used when disk space values are shown in step mode.</description>
         </key>
         <key name="diskspacecolors" type="as">
-            <default>["0 0.8784313797950745 0.10588235408067703 0.1411764770746231", "15 1 0.47058823704719543 0", "30 0.9647058844566345 0.8274509906768799 0.1764705926179886", "50 0.18039216101169586 0.7607843279838562 0.4941176474094391"]</default>
+            <default>["75 0.965 0.827 0.176", "85 1 0.471 0", "90 0.878 0.106 0.141"]</default>
             <summary>Disk space color thresholds</summary>
             <description>Stores threshold and color rules applied to disk space values.</description>
         </key>
@@ -451,7 +451,7 @@
             <description>Selects the preferred unit used for disk space values when numeric mode is enabled.</description>
         </key>
         <key name="diskspacemonitor" type="s">
-            <default>"free"</default>
+            <default>"used"</default>
             <summary>Disk space metric</summary>
             <description>Chooses whether the extension displays used or free disk space.</description>
         </key>
@@ -482,7 +482,7 @@
             <description>Selects the preferred scale used for network throughput values.</description>
         </key>
         <key name="netethstatus" type="b">
-            <default>true</default>
+            <default>false</default>
             <summary>Show Ethernet traffic</summary>
             <description>Displays Ethernet download and upload throughput in the panel.</description>
         </key>
@@ -514,7 +514,7 @@
             <description>Stores threshold and color rules applied to Ethernet throughput values.</description>
         </key>
         <key name="netwlanstatus" type="b">
-            <default>true</default>
+            <default>false</default>
             <summary>Show Wi-Fi traffic</summary>
             <description>Displays Wi-Fi download and upload throughput in the panel.</description>
         </key>
@@ -563,7 +563,7 @@
             <description>Reserved width in pixels for the CPU temperature label. A value of 0 adjusts the width to the content.</description>
         </key>
         <key name="thermalcpudecimals" type="i">
-            <default>1</default>
+            <default>0</default>
             <range min="0" max="3"/>
             <summary>CPU temperature decimal places</summary>
             <description>Controls the number of decimal places shown for CPU temperature.</description>
@@ -574,7 +574,7 @@
             <description>Chooses whether CPU temperature is rounded to the selected decimal places or rounded down to a fixed step.</description>
         </key>
         <key name="thermalcpurenderstep" type="i">
-            <default>1</default>
+            <default>5</default>
             <summary>CPU temperature rounding step</summary>
             <description>Step size used when CPU temperature is shown in step mode.</description>
         </key>
@@ -600,7 +600,7 @@
             <description>Reserved width in pixels for GPU temperature labels. A value of 0 adjusts the width to the content.</description>
         </key>
         <key name="thermalgpudecimals" type="i">
-            <default>1</default>
+            <default>0</default>
             <range min="0" max="3"/>
             <summary>GPU temperature decimal places</summary>
             <description>Controls the number of decimal places shown for GPU temperature.</description>
@@ -611,7 +611,7 @@
             <description>Chooses whether GPU temperature is rounded to the selected decimal places or rounded down to a fixed step.</description>
         </key>
         <key name="thermalgpurenderstep" type="i">
-            <default>1</default>
+            <default>5</default>
             <summary>GPU temperature rounding step</summary>
             <description>Step size used when GPU temperature is shown in step mode.</description>
         </key>
@@ -649,22 +649,22 @@
             <description>Chooses whether GPU usage is rounded to the selected decimal places or rounded down to a fixed step.</description>
         </key>
         <key name="gpurenderstep" type="i">
-            <default>1</default>
+            <default>5</default>
             <summary>GPU usage rounding step</summary>
             <description>Step size used when GPU usage is shown in step mode.</description>
         </key>
         <key name="gpucolors" type="as">
-            <default>["65 0.9647058844566345 0.8274509906768799 0.1764705926179886", "80 1 0.47058823704719543 0", "92 0.8784313797950745 0.10588235408067703 0.1411764770746231"]</default>
+            <default>["75 0.965 0.827 0.176", "90 1 0.471 0", "95 0.878 0.106 0.141"]</default>
             <summary>GPU usage color thresholds</summary>
             <description>Stores threshold and color rules applied to GPU usage values.</description>
         </key>
         <key name="gpumemorycolors" type="as">
-            <default>[]</default>
+            <default>["75 0.965 0.827 0.176", "85 1 0.471 0", "90 0.878 0.106 0.141"]</default>
             <summary>GPU memory color thresholds</summary>
             <description>Stores threshold and color rules applied to GPU memory values.</description>
         </key>
         <key name="gpumemorydecimals" type="i">
-            <default>1</default>
+            <default>0</default>
             <range min="0" max="3"/>
             <summary>GPU memory decimal places</summary>
             <description>Controls the number of decimal places shown for GPU memory values.</description>
@@ -675,12 +675,12 @@
             <description>Chooses whether GPU memory values are rounded to the selected decimal places or rounded down to a fixed step.</description>
         </key>
         <key name="gpumemoryrenderstep" type="i">
-            <default>1</default>
+            <default>5</default>
             <summary>GPU memory rounding step</summary>
             <description>Step size used when GPU memory values are shown in step mode.</description>
         </key>
         <key name="gpumemoryunit" type="s">
-            <default>"numeric"</default>
+            <default>"perc"</default>
             <summary>GPU memory display mode</summary>
             <description>Chooses whether GPU memory is shown as a numeric value or percentage.</description>
         </key>
@@ -695,7 +695,7 @@
             <description>Chooses whether the extension displays used or free GPU memory.</description>
         </key>
         <key name="gpudisplaydevicename" type="b">
-            <default>true</default>
+            <default>false</default>
             <summary>Show GPU display name</summary>
             <description>Uses the custom GPU display name configured in preferences instead of hiding the label.</description>
         </key>

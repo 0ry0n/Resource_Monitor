@@ -41,13 +41,14 @@ export function createMainGui(indicator, path) {
         indicator._groups.set(id, {box, icon});
         indicator._box.add_child(box);
     }
-    indicator._cpuTemperatureUnit = createLabel('unit', '°C', true);
-    indicator._cpuFrequencyUnit = createLabel('unit', 'kHz', true);
+    // Wait for the first sample before showing units that depend on the settings or scale.
+    indicator._cpuTemperatureUnit = createLabel('unit', '', true);
+    indicator._cpuFrequencyUnit = createLabel('unit', '', true);
     indicator._cpuUnit = createLabel('unit', '%');
-    indicator._ramUnit = createLabel('unit', 'KB');
-    indicator._swapUnit = createLabel('unit', 'KB');
-    indicator._ethUnit = createLabel('unit', 'B');
-    indicator._wlanUnit = createLabel('unit', 'B');
+    indicator._ramUnit = createLabel('unit', '');
+    indicator._swapUnit = createLabel('unit', '');
+    indicator._ethUnit = createLabel('unit', '');
+    indicator._wlanUnit = createLabel('unit', '');
 
     indicator._cpuValue = createLabel('value', '--');
     indicator._ramValue = createLabel('value', '--');
@@ -70,8 +71,8 @@ export function createMainGui(indicator, path) {
         indicator._cpuFrequencyUnit
     );
     indicator._loadLabels = secondaryLabels(indicator._cpuLoadAverageValue);
-    indicator._diskStatsBox = new DiskContainer('--|--', 'B');
-    indicator._diskSpaceBox = new DiskContainer('--', 'KB');
+    indicator._diskStatsBox = new DiskContainer('--|--');
+    indicator._diskSpaceBox = new DiskContainer('--');
     indicator._gpuBox = new GpuContainer();
 
     addGroup(

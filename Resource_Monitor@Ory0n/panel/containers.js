@@ -14,10 +14,9 @@ function updateReading(reading, text, unit, style) {
 
 export const DiskContainer = GObject.registerClass(
     class DiskContainer extends St.BoxLayout {
-        constructor(initial, unit) {
+        constructor(initial) {
             super();
             this._initial = initial;
-            this._unit = unit;
             this._rows = new Map();
             this._showNames = true;
         }
@@ -29,7 +28,7 @@ export const DiskContainer = GObject.registerClass(
             const row = {
                 name: label === null ? null : createLabel('name', ` ${label}: `),
                 value: createLabel('value', this._initial),
-                unit: createLabel('unit', this._unit),
+                unit: createLabel('unit', ''),
             };
             this._rows.set(id, row);
             if (row.name) {
@@ -123,10 +122,10 @@ export const GpuContainer = GObject.registerClass(
                 readings.usage = this._addReading('%', false);
             }
             if (memory) {
-                readings.memory = this._addReading('KB', true);
+                readings.memory = this._addReading('', true);
             }
             if (thermal) {
-                readings.temperature = this._addReading('°C', true);
+                readings.temperature = this._addReading('', true);
             }
             this._devices.set(uuid, readings);
         }

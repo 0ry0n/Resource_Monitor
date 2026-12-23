@@ -4,7 +4,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {parseCpuUsage, cpuFrequency, parseLoadAverage} from '../runtime/cpu.js';
-import {throughput, getUsageColor, getBaseStorageUnit} from '../runtime/metrics.js';
+import {throughput, getUsageColor} from '../runtime/metrics.js';
 import {parseMeminfo, buildMemoryDisplay} from '../runtime/memory.js';
 import {parsePressure, updatePressureState, pickWorstPressure} from '../runtime/pressure.js';
 import {parseDiskStats, buildDiskSpaceDisplay} from '../runtime/disk.js';
@@ -18,7 +18,7 @@ import {hasVisibleCpuFrequency, hasVisibleThermalCpuTemperature} from './visibil
 function resetCpuFrequencyDisplay(indicator) {
     indicator._cpuFrequencyValue.style = '';
     indicator._cpuFrequencyValue.text = '--';
-    indicator._cpuFrequencyUnit.text = 'kHz';
+    indicator._cpuFrequencyUnit.text = '';
 }
 
 function resetCpuTemperatureDisplay(indicator) {
@@ -45,7 +45,7 @@ function displayGpu(indicator, entries) {
         update(
             'memory',
             sample?.memoryValue,
-            sample?.memoryUnit ?? getBaseStorageUnit(indicator._dataScaleBase),
+            sample?.memoryUnit ?? '',
             'gpuMemory',
             indicator._gpuMemoryColors
         );

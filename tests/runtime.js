@@ -299,7 +299,10 @@ function testSensors(encoder) {
     check(gpu.usage === 33 && gpu.memoryValue === 25, 'NVIDIA metrics');
     const [partial] = parseGpuSmiOutput('GPU-b, N/A, N/A, N/A, 33, 47', options);
     check(
-        partial.usage === 33 && partial.temperatureValue === 47 && partial.memoryValue === null,
+        partial.usage === 33 &&
+            partial.temperatureValue === 47 &&
+            partial.memoryValue === null &&
+            partial.memoryUnit === '',
         'Missing memory data leaves GPU usage and temperature available'
     );
     const card = buildGpuDisplay({id: 'amd:card1', temperatureCelsius: 45, usage: 12}, options);
@@ -420,8 +423,6 @@ function testDeviceSelection(settings) {
 }
 
 function testPanelVisibility(settings) {
-    settings.set_boolean('netautohidestatus', true);
-    settings.set_boolean('netethstatus', true);
     const panel = {
         _settings: settings,
         _gpuDevices: [],
@@ -432,7 +433,18 @@ function testPanelVisibility(settings) {
     };
     readDisplaySettings(panel);
     const groups = getPanelGroupVisibility(panel);
-    check(!groups.stats && !groups.space, 'Hide disk icons until a device is selected');
+    const visibleIds = readItemsPosition(settings).filter(id => groups[id]);
+    check(visibleIds.join() === 'cpu,ram', 'Show only CPU and RAM on a fresh install');
+    const ram = buildMemoryDisplay(1000, 256, panel._ram, panel._dataScaleBase);
+    const format = readFormatting(settings);
+    check(
+        formatValue(ram.value, format.ram) + ram.unit === '74%' &&
+            formatValue(23.7, format.cpu) === '24',
+        'Display CPU and used RAM as whole percentages'
+    );
+
+    settings.set_boolean('netethstatus', true);
+    readDisplaySettings(panel, 'netethstatus');
     check(
         getPanelGroupVisibility(panel).eth,
         'Keep network readings when NetworkManager is unavailable'
@@ -442,6 +454,7 @@ function testPanelVisibility(settings) {
     check(visible.stats && visible.space, 'Show disk groups for selected devices');
     panel._nmClient = {};
     check(!getPanelGroupVisibility(panel).eth, 'Hide inactive Ethernet with NetworkManager');
+    settings.reset('netethstatus');
 }
 
 const encoder = new TextEncoder();
@@ -451,6 +464,7 @@ const settings = new Gio.Settings({
     backend: Gio.memory_settings_backend_new(),
 });
 
+testPanelVisibility(settings);
 testColors();
 await testRefreshTasks();
 await testFileAccess();
@@ -462,5 +476,4 @@ testMonitorApps(settings);
 testDiskSettings(settings);
 testFormatting(settings);
 testDeviceSelection(settings);
-testPanelVisibility(settings);
 print('Resource Monitor runtime checks passed');

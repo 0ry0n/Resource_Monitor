@@ -43,11 +43,11 @@ Log out and back in, then enable **Resource Monitor** in the Extensions app.
 
 ## Customize the indicator
 
-Right-click the indicator or open **Resource Monitor** in the Extensions app to access preferences.
+By default, the panel shows CPU and RAM usage as whole percentages and updates every two seconds. Right-click the indicator or open **Resource Monitor** in the Extensions app to access preferences.
 
 - **Readings** — Choose the metrics to show for each resource. Select drives under **Disk**, graphics cards under **GPU** and sensors under **Temperature**. Under **Pressure**, select the resources to track and customize their prefixes.
 - **Layout** — In **General**, set the panel position, resource order and refresh interval. The indicator appears on the primary panel by default. With Dash to Panel, select **Display Mode → All Panels** to show it on every panel.
-- **Appearance** — Choose units and decimal places for each reading. Show or hide icons and set color thresholds to highlight high values.
+- **Appearance** — Choose units and decimal places for each reading. Show or hide icons and set color thresholds. Thresholds use the displayed units, so adjust them if you switch from percentages to absolute values or from used to free space.
 - **Alerts** — Choose when to receive a notification as available RAM or free swap space runs low.
 - **Click actions** — Left-click to open a system monitor. Use **General → Left-Click Action** to choose an app or run a custom command.
 

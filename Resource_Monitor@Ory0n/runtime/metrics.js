@@ -49,10 +49,6 @@ function getThroughputUnitSuffixes(scaleBase = 'decimal', isBits = false) {
     return ['B', ...getStorageUnitSuffixes(scaleBase)];
 }
 
-export function getBaseStorageUnit(scaleBase = 'decimal') {
-    return getStorageUnitSuffixes(scaleBase)[0];
-}
-
 function scaleExponent(value, measure, units, factor) {
     const fixed = units.indexOf(measure);
     if (fixed >= 0) {

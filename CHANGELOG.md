@@ -13,6 +13,9 @@ Releases use integer version names and do not follow Semantic Versioning. GNOME 
 
 ### Changed
 
+- The panel starts with CPU and RAM usage. Enable Ethernet and Wi-Fi under Network. Saved settings take precedence over the new defaults.
+- RAM, swap, disk space and GPU memory show the percentage used, with matching color thresholds. Temperatures and percentages use whole numbers.
+- Disk activity combines selected drives by default. Pressure uses the 10-second average when enabled.
 - Left-click now opens the first available app among GNOME System Monitor, Resources and GNOME Usage. You can also choose an installed app or a custom command.
 - CPU, disk and GPU readings update asynchronously. Related indicators share readings, and GPU detection runs once per preferences window.
 - Changing the order or position of icons keeps the existing panel items in place.
