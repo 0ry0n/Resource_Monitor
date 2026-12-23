@@ -7,6 +7,10 @@ Releases use integer version names and do not follow Semantic Versioning. GNOME 
 
 ## [Unreleased]
 
+### Added
+
+- Pressure indicator for memory, CPU and disk I/O, with configurable prefixes, color thresholds and an option to hide low readings. Choose the last refresh interval or the 10-second average.
+
 ### Changed
 
 - Left-click now opens the first available app among GNOME System Monitor, Resources and GNOME Usage. You can also choose an installed app or a custom command.

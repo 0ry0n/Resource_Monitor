@@ -2,6 +2,7 @@ import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import St from 'gi://St';
 
+import {readItemsPosition} from '../common.js';
 import {DiskContainer, GpuContainer} from './containers.js';
 import {
     getPanelGroupVisibility,
@@ -50,6 +51,9 @@ export function createMainGui(indicator, path) {
 
     indicator._cpuValue = createLabel('value', '--');
     indicator._ramValue = createLabel('value', '--');
+    indicator._pressurePrefix = createLabel('name', '');
+    indicator._pressureValue = createLabel('value', '--');
+    indicator._pressureUnit = createLabel('unit', '');
     indicator._swapValue = createLabel('value', '--');
     indicator._ethValue = createLabel('value', '--|--');
     indicator._wlanValue = createLabel('value', '--|--');
@@ -80,6 +84,13 @@ export function createMainGui(indicator, path) {
         ...indicator._loadLabels
     );
     addGroup('ram', 'ram', indicator._ramValue, indicator._ramUnit);
+    addGroup(
+        'pressure',
+        'pressure',
+        indicator._pressurePrefix,
+        indicator._pressureValue,
+        indicator._pressureUnit
+    );
     addGroup('swap', 'swap', indicator._swapValue, indicator._swapUnit);
     addGroup('stats', 'disk-stats', indicator._diskStatsBox);
     addGroup('space', 'disk-space', indicator._diskSpaceBox);
@@ -98,8 +109,7 @@ export function syncLayout(indicator) {
         box.add_style_class_name('resource-monitor-icons-hidden');
     }
 
-    // Keep the saved order, discard duplicates and append groups missing from older settings.
-    const order = new Set([...settings.get_strv('itemsposition'), ...indicator._groups.keys()]);
+    const order = readItemsPosition(settings);
     let index = 0;
     for (const id of order) {
         const group = indicator._groups.get(id);
@@ -134,6 +144,7 @@ export function syncWidths(indicator) {
     setValueWidth(width('cpuloadaveragewidth'), indicator._cpuLoadAverageValue);
     setValueWidth(width('thermalcputemperaturewidth'), indicator._cpuTemperatureValue);
     setValueWidth(width('ramwidth'), indicator._ramValue);
+    setValueWidth(width('pressurewidth'), indicator._pressureValue);
     setValueWidth(width('swapwidth'), indicator._swapValue);
     setValueWidth(width('netethwidth'), indicator._ethValue);
     setValueWidth(width('netwlanwidth'), indicator._wlanValue);

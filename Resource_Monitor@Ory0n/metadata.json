@@ -1,7 +1,7 @@
 {
     "name": "Resource Monitor",
     "uuid": "Resource_Monitor@Ory0n",
-    "description": "Monitor CPU, memory, disk, network, and GPU usage in the GNOME Shell top bar. Choose which resources to display and customize their units, colors, and formatting. Temperature and GPU readings depend on the hardware and drivers. Displaying the indicator on multiple panels requires Dash to Panel.",
+    "description": "Monitor CPU, memory and GPU usage, disk activity, network traffic and system pressure in the GNOME Shell top bar. Choose which resources to display and customize their units, colors, and formatting. Temperature and GPU readings depend on the hardware and drivers. Pressure readings require Linux PSI. Displaying the indicator on multiple panels requires Dash to Panel.",
     "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
     "url": "https://github.com/0ry0n/Resource_Monitor/",
     "donations": {

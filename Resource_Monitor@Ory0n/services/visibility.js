@@ -16,6 +16,7 @@ export function getPanelGroupVisibility(indicator) {
             indicator._cpuLoadAverageStatus ||
             hasVisibleThermalCpuTemperature(indicator),
         ram: indicator._ram.enabled,
+        pressure: indicator._pressureSources.length > 0,
         swap: indicator._swap.enabled,
         stats: indicator._diskStatsStatus && indicator._diskDevices.some(disk => disk.stats),
         space:

@@ -155,3 +155,16 @@ export function getMonitorApps(lookup) {
         ['gnome-usage', usage],
     ]);
 }
+
+// Add new groups beside their default neighbors without rewriting a saved order.
+export function readItemsPosition(settings) {
+    const defaults = settings.get_default_value('itemsposition').deepUnpack();
+    const stored = settings.get_strv('itemsposition').filter(id => defaults.includes(id));
+    const order = [...new Set(stored)];
+    defaults.forEach((id, index) => {
+        if (!order.includes(id)) {
+            order.splice(order.indexOf(defaults[index - 1]) + 1, 0, id);
+        }
+    });
+    return order;
+}

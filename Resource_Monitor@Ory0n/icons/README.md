@@ -19,6 +19,7 @@ Each entry identifies the bundled file and its source group in `src/icons.svg`.
 
 - `resource-monitor-cpu-symbolic.svg`: `processor` (group `g5609`).
 - `resource-monitor-ram-symbolic.svg`: `memory` (group `g7112`).
+- `resource-monitor-pressure-symbolic.svg`: `speedometer` (group `g2872`).
 - `resource-monitor-swap-symbolic.svg`: `vertical-arrows` (group `g23`).
 - `resource-monitor-disk-stats-symbolic.svg`: `harddisk` (group `g3943`).
 - `resource-monitor-disk-space-symbolic.svg`: `harddisk` (group `g3943`).

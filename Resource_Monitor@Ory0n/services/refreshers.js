@@ -6,6 +6,7 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 import {parseCpuUsage, cpuFrequency, parseLoadAverage} from '../runtime/cpu.js';
 import {throughput, getUsageColor, getBaseStorageUnit} from '../runtime/metrics.js';
 import {parseMeminfo, buildMemoryDisplay} from '../runtime/memory.js';
+import {parsePressure, updatePressureState, pickWorstPressure} from '../runtime/pressure.js';
 import {parseDiskStats, buildDiskSpaceDisplay} from '../runtime/disk.js';
 import {parseNetworkTotals} from '../runtime/network.js';
 import {buildGpuDisplay, parseGpuSmiOutput} from '../runtime/gpu.js';
@@ -184,6 +185,57 @@ function refreshMemory(indicator) {
                 indicator._swapValue,
                 indicator._swapUnit
             );
+        }
+    );
+}
+
+export function displayPressure(indicator) {
+    const worst = pickWorstPressure(indicator._pressureSources, indicator._pressureMeasurement);
+    const prefix = indicator._pressurePrefix;
+    const value = indicator._pressureValue;
+    const unit = indicator._pressureUnit;
+    // Keep a numeric reading when the user has hidden all icons.
+    const quiet =
+        indicator._pressureAutoHide &&
+        worst?.level === 0 &&
+        indicator._groups.get('pressure').icon.visible;
+    prefix.text = worst?.label ?? '';
+    prefix.visible = !quiet && !!prefix.text;
+    value.visible = !quiet;
+    unit.visible = !quiet;
+    value.text = worst ? indicator._getValueFixed(worst.value, 'pressure') : '--';
+    value.style = worst ? getUsageColor(worst.value, worst.colors) : '';
+    unit.text = worst ? '%' : '';
+}
+
+function refreshPressure(indicator) {
+    const sources = indicator._pressureSources;
+    indicator._tasks.run(
+        'pressure',
+        cancellable =>
+            Promise.allSettled(
+                sources.map(async ({id}) => {
+                    const contents = await loadFile('/proc/pressure/' + id, cancellable);
+                    return parsePressure(contents);
+                })
+            ),
+        results => {
+            const now = GLib.get_monotonic_time();
+            // A missing kernel file should not suppress the other sources.
+            results.forEach((result, index) => {
+                const source = sources[index];
+                if (result.status === 'fulfilled') {
+                    updatePressureState(source.state, result.value, now);
+                } else {
+                    source.state.sample = null;
+                    source.state.avg10 = null;
+                    source.state.interval = null;
+                }
+            });
+            displayPressure(indicator);
+            if (results.every(result => result.status === 'rejected')) {
+                throw results[0].reason;
+            }
         }
     );
 }
@@ -483,6 +535,14 @@ export function refreshHandler(indicator, key = null) {
         (indicator._ram.enabled || indicator._swap.enabled)
     ) {
         refreshMemory(indicator);
+    }
+    if (changed('pressure') && indicator._pressureSources.length) {
+        if (key) {
+            displayPressure(indicator);
+        }
+        if (!key || indicator._pressureSources.some(source => !source.state.sample)) {
+            refreshPressure(indicator);
+        }
     }
     if (changed('diskstats') && indicator._diskStatsStatus) {
         refreshDiskStatsValue(indicator);

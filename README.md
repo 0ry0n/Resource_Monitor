@@ -8,7 +8,7 @@
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?logo=githubsponsors&logoColor=white)][sponsor]
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&logoColor=white)][paypal]
 
-**Resource Monitor** is a GNOME Shell extension that shows live CPU, memory and GPU usage, disk activity and network traffic in the top bar. Choose which readings to display, arrange them in any order and set how often they refresh.
+**Resource Monitor** is a GNOME Shell extension that shows live CPU, memory and GPU usage, disk activity, network traffic and system pressure in the top bar. Choose which readings to display, arrange them in any order and set how often they refresh.
 
 ![Resource Monitor in the GNOME Shell top bar](images/main.png)
 
@@ -21,8 +21,9 @@
 | Disks | Read and write speeds, used or free space by mount point |
 | Network | Upload and download speeds for Ethernet and Wi-Fi |
 | GPU | Usage, video memory and temperature |
+| Pressure | Percentage of time tasks wait for memory, CPU or disk I/O |
 
-Temperature and GPU readings depend on the sensors and drivers available on your system.
+Temperature and GPU readings depend on the sensors and drivers available on your system. Pressure readings require [Linux PSI](https://docs.kernel.org/accounting/psi.html).
 
 ## Compatibility
 
@@ -44,7 +45,7 @@ Log out and back in, then enable **Resource Monitor** in the Extensions app.
 
 Right-click the indicator or open **Resource Monitor** in the Extensions app to access preferences.
 
-- **Readings** — Choose the metrics to show for each resource. Select drives under **Disk**, graphics cards under **GPU** and sensors under **Temperature**.
+- **Readings** — Choose the metrics to show for each resource. Select drives under **Disk**, graphics cards under **GPU** and sensors under **Temperature**. Under **Pressure**, select the resources to track and customize their prefixes.
 - **Layout** — In **General**, set the panel position, resource order and refresh interval. The indicator appears on the primary panel by default. With Dash to Panel, select **Display Mode → All Panels** to show it on every panel.
 - **Appearance** — Choose units and decimal places for each reading. Show or hide icons and set color thresholds to highlight high values.
 - **Alerts** — Choose when to receive a notification as available RAM or free swap space runs low.

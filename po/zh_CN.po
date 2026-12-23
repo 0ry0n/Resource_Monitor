@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Resource_Monitor 30\n"
 "Report-Msgid-Bugs-To: https://github.com/0ry0n/Resource_Monitor/issues\n"
-"POT-Creation-Date: 2026-12-16 14:46+0000\n"
+"POT-Creation-Date: 2026-12-23 09:32+0000\n"
 "PO-Revision-Date: 2026-11-12 19:19+0100\n"
 "Last-Translator: Resource Monitor contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/global.js
+#: Resource_Monitor@Ory0n/prefs/pressure.js
 msgid "CPU"
 msgstr "处理器"
 
@@ -37,7 +38,8 @@ msgstr "配置 CPU 使用率在面板中的显示方式"
 
 #: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/disk.js
 #: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/memory.js
-#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/thermal.js
+#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/pressure.js
+#: Resource_Monitor@Ory0n/prefs/thermal.js
 msgid "Show in Panel"
 msgstr "在面板中显示"
 
@@ -47,7 +49,8 @@ msgstr "在面板中显示 CPU 使用率"
 
 #: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/disk.js
 #: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/memory.js
-#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/thermal.js
+#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/pressure.js
+#: Resource_Monitor@Ory0n/prefs/thermal.js
 msgid "Reserved Width"
 msgstr "预留宽度"
 
@@ -151,6 +154,7 @@ msgid "Manage threshold colors for load average"
 msgstr "管理平均负载的阈值颜色"
 
 #: Resource_Monitor@Ory0n/prefs/disk.js
+#: Resource_Monitor@Ory0n/prefs/pressure.js
 msgid "Disk"
 msgstr "磁盘"
 
@@ -486,6 +490,11 @@ msgid "RAM"
 msgstr "内存"
 
 #: Resource_Monitor@Ory0n/prefs/global.js
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Pressure"
+msgstr "压力"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
 #: Resource_Monitor@Ory0n/prefs/memory.js
 msgid "Swap"
 msgstr "交换空间"
@@ -551,6 +560,7 @@ msgid "Manage threshold colors for GPU usage"
 msgstr "管理 GPU 使用率的阈值颜色"
 
 #: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/memory.js
+#: Resource_Monitor@Ory0n/prefs/pressure.js
 msgid "Memory"
 msgstr "内存"
 
@@ -897,6 +907,93 @@ msgstr "管理 Wi-Fi 吞吐量的阈值颜色"
 #: Resource_Monitor@Ory0n/prefs/net.js
 msgid "Manage threshold colors for Ethernet throughput"
 msgstr "管理以太网吞吐量的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Pressure Preferences"
+msgstr "压力首选项"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Configure pressure readings for memory, CPU, and disk I/O"
+msgstr "配置内存、CPU 和磁盘 I/O 的压力读数"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Configure how system pressure is shown in the panel"
+msgstr "配置系统压力在面板中的显示方式"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Show system pressure in the panel"
+msgstr "在面板中显示系统压力"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Hide Value Below Threshold"
+msgstr "低于阈值时隐藏数值"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid ""
+"Show only the icon when no source exceeds a threshold and icons are enabled"
+msgstr "启用图标且所有资源均未超过阈值时，仅显示图标"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Measurement"
+msgstr "测量方式"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Choose the time period used to calculate pressure"
+msgstr "选择计算压力所用的时间段"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Since Last Refresh"
+msgstr "自上次刷新以来"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "10-Second Average"
+msgstr "10 秒平均值"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Reserve a fixed amount of space for the pressure value"
+msgstr "为压力值预留固定宽度"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Choose how many decimal places are shown for pressure"
+msgstr "选择压力值显示的小数位数"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Sources"
+msgstr "资源"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid ""
+"Choose which resources to monitor. Leave a prefix empty to show only the "
+"value."
+msgstr "选择要监控的资源。将前缀留空可仅显示数值。"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Panel Prefix"
+msgstr "面板前缀"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Memory Pressure Colors"
+msgstr "内存压力颜色"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Manage threshold colors for memory pressure"
+msgstr "管理内存压力的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "CPU Pressure Colors"
+msgstr "CPU 压力颜色"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Manage threshold colors for CPU pressure"
+msgstr "管理 CPU 压力的阈值颜色"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Disk Pressure Colors"
+msgstr "磁盘压力颜色"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Manage threshold colors for disk I/O pressure"
+msgstr "管理磁盘 I/O 压力的阈值颜色"
 
 #: Resource_Monitor@Ory0n/prefs/thermal.js
 msgid "Temperature"

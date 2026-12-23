@@ -3,7 +3,7 @@ import Gtk from 'gi://Gtk?version=4.0';
 
 import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import {getMonitorApps} from '../common.js';
+import {getMonitorApps, readItemsPosition} from '../common.js';
 import {PreferencesPage} from './widgets.js';
 
 export class GlobalPage extends PreferencesPage {
@@ -185,10 +185,11 @@ export class GlobalPage extends PreferencesPage {
 
     _orderList() {
         const list = this._createListBox();
-        const items = this._settings.get_strv('itemsposition');
+        const items = readItemsPosition(this._settings);
         const labels = {
             cpu: _('CPU'),
             ram: _('RAM'),
+            pressure: _('Pressure'),
             swap: _('Swap'),
             stats: _('Disk Activity'),
             space: _('Disk Space'),

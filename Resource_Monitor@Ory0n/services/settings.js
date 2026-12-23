@@ -18,6 +18,24 @@ function memorySettings(settings, id) {
     };
 }
 
+function pressureSources(settings, previous = []) {
+    if (!settings.get_boolean('pressurestatus')) {
+        return [];
+    }
+
+    const sources = [];
+    for (const id of ['memory', 'cpu', 'io']) {
+        if (settings.get_boolean('pressure' + id)) {
+            // Keep the baseline across color edits, but discard it while a source is off.
+            const state = previous.find(source => source.id === id)?.state ?? {};
+            const colors = readColorRules(settings.get_strv('pressure' + id + 'colors'));
+            const label = settings.get_string('pressure' + id + 'prefix').trim();
+            sources.push({id, label, colors, state});
+        }
+    }
+    return sources;
+}
+
 // Load all groups at startup, then reload only the group owning the changed key.
 export function readDisplaySettings(indicator, key = null) {
     const settings = indicator._settings;
@@ -35,6 +53,11 @@ export function readDisplaySettings(indicator, key = null) {
     }
     if (!key || key.startsWith('ram')) {
         indicator._ram = memorySettings(settings, 'ram');
+    }
+    if (!key || key.startsWith('pressure')) {
+        indicator._pressureSources = pressureSources(settings, indicator._pressureSources);
+        indicator._pressureAutoHide = settings.get_boolean('pressureautohide');
+        indicator._pressureMeasurement = settings.get_string('pressuremeasurement');
     }
     if (!key || key.startsWith('swap')) {
         indicator._swap = memorySettings(settings, 'swap');
@@ -136,6 +159,7 @@ export function readFormatting(settings) {
         'cpuFrequency',
         'cpuLoadAverage',
         'ram',
+        'pressure',
         'swap',
         'diskStats',
         'diskSpace',

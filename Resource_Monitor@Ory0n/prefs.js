@@ -27,6 +27,7 @@ import {discoverGpus} from './prefs/devices.js';
 import {GlobalPage} from './prefs/global.js';
 import {CpuPage} from './prefs/cpu.js';
 import {MemoryPage} from './prefs/memory.js';
+import {PressurePage} from './prefs/pressure.js';
 import {NetPage} from './prefs/net.js';
 import {DiskPage} from './prefs/disk.js';
 import {ThermalPage} from './prefs/thermal.js';
@@ -78,6 +79,7 @@ export default class ResourceMonitorExtensionPreferences extends ExtensionPrefer
         window.add(new GlobalPage(settings, cancellable).build());
         window.add(new CpuPage(settings, cancellable).build());
         window.add(new MemoryPage(settings, cancellable).build('ram'));
+        window.add(new PressurePage(settings, cancellable).build());
         window.add(new MemoryPage(settings, cancellable).build('swap'));
         window.add(new DiskPage(settings, cancellable).build());
         window.add(new NetPage(settings, cancellable).build());

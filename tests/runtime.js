@@ -1,6 +1,11 @@
 import Gio from 'gi://Gio';
 
 import {parseCpuUsage, cpuFrequency} from '../Resource_Monitor@Ory0n/runtime/cpu.js';
+import {
+    parsePressure,
+    updatePressureState,
+    pickWorstPressure,
+} from '../Resource_Monitor@Ory0n/runtime/pressure.js';
 import {parseDiskStats} from '../Resource_Monitor@Ory0n/runtime/disk.js';
 import {parseNetworkTotals} from '../Resource_Monitor@Ory0n/runtime/network.js';
 import {parseMeminfo, buildMemoryDisplay} from '../Resource_Monitor@Ory0n/runtime/memory.js';
@@ -21,6 +26,7 @@ import {
 } from '../Resource_Monitor@Ory0n/runtime/io.js';
 import {
     getMonitorApps,
+    readItemsPosition,
     serializeThermalCpuEntry,
     serializeThermalGpuEntry,
     serializeGpuEntry,
@@ -160,6 +166,99 @@ function testCpuAndMemory(encoder) {
         buildMemoryDisplay(info.SwapTotal, info.SwapFree, {unitType: 'perc'}).value === 0,
         'Disabled swap'
     );
+}
+
+function testPressure(settings, encoder) {
+    const panel = {
+        _settings: settings,
+        _gpuDevices: [],
+        _diskDevices: [],
+        _frequencyPaths: [],
+        _sensorPaths: [],
+    };
+    readDisplaySettings(panel);
+    check(
+        !getPanelGroupVisibility(panel).pressure &&
+            !panel._pressureSources.length &&
+            panel._pressureAutoHide,
+        'Pressure is opt-in'
+    );
+
+    const order = settings
+        .get_strv('itemsposition')
+        .filter(id => id !== 'pressure')
+        .reverse();
+    settings.set_strv('itemsposition', order);
+    const updated = readItemsPosition(settings);
+    check(
+        updated[updated.indexOf('ram') + 1] === 'pressure' &&
+            updated.filter(id => id !== 'pressure').join() === order.join() &&
+            settings.get_strv('itemsposition').join() === order.join(),
+        'Extend saved resource order without rewriting it'
+    );
+    settings.reset('itemsposition');
+
+    settings.set_boolean('pressurestatus', true);
+    readDisplaySettings(panel, 'pressurestatus');
+    const sources = panel._pressureSources;
+    check(
+        getPanelGroupVisibility(panel).pressure && sources.length === 3,
+        'Enable all pressure sources'
+    );
+    check(!pickWorstPressure(sources, 'interval'), 'Missing pressure data has no reading');
+    const [memory, cpu, io] = sources;
+    const first = parsePressure(
+        encoder.encode(
+            'some avg10=1.00 avg60=2.00 avg300=3.00 total=500000\nfull avg10=0.25 avg60=0.00 avg300=0.00 total=50\n'
+        )
+    );
+    updatePressureState(memory.state, first, 1_000_000);
+    const quiet = pickWorstPressure(sources, 'interval');
+    check(
+        quiet.value === 1 && quiet.level === 0,
+        'First sample uses avg10 and exact thresholds stay quiet'
+    );
+    updatePressureState(memory.state, {avg10: 2, total: 501000}, 1_010_000);
+    updatePressureState(memory.state, {avg10: 3, total: 900000}, 3_000_000);
+    check(memory.state.interval === 20, 'Measure elapsed stall time across short extra reads');
+    cpu.state.avg10 = 25;
+    check(
+        pickWorstPressure(sources, 'interval').label === 'M',
+        'Threshold level takes priority over percentage'
+    );
+    check(
+        pickWorstPressure(sources, 'avg10').label === 'C',
+        'Break ties using the larger percentage'
+    );
+    io.state.avg10 = 45;
+    check(pickWorstPressure(sources, 'interval').label === 'D', 'I/O uses separate thresholds');
+    updatePressureState(memory.state, {avg10: 0, total: 1}, 4_000_000);
+    check(memory.state.interval === null, 'Discard stale readings after a counter reset');
+
+    settings.set_string('pressurecpuprefix', 'CPU');
+    settings.set_string('pressureioprefix', '');
+    settings.set_boolean('pressureautohide', false);
+    readDisplaySettings(panel, 'pressureautohide');
+    check(!panel._pressureAutoHide, 'Allow readings below the first threshold');
+    check(
+        pickWorstPressure(panel._pressureSources, 'interval').label === '',
+        'Allow a blank pressure prefix'
+    );
+    settings.set_boolean('pressureio', false);
+    readDisplaySettings(panel, 'pressureio');
+    const custom = pickWorstPressure(panel._pressureSources, 'avg10');
+    check(custom.label === 'CPU' && custom.value === 25, 'Keep readings when changing prefixes');
+    settings.reset('pressureio');
+    settings.reset('pressurecpuprefix');
+    settings.reset('pressureioprefix');
+    settings.reset('pressureautohide');
+    settings.set_boolean('pressurememory', false);
+    readDisplaySettings(panel, 'pressurememory');
+    check(panel._pressureSources.length === 2, 'Read only selected pressure sources');
+    settings.set_boolean('pressurememory', true);
+    readDisplaySettings(panel, 'pressurememory');
+    check(!panel._pressureSources[0].state.sample, 'Re-enabled sources need a fresh baseline');
+    settings.reset('pressurestatus');
 }
 
 function testThroughput(encoder) {
@@ -356,6 +455,7 @@ testColors();
 await testRefreshTasks();
 await testFileAccess();
 testCpuAndMemory(encoder);
+testPressure(settings, encoder);
 testThroughput(encoder);
 testSensors(encoder);
 testMonitorApps(settings);

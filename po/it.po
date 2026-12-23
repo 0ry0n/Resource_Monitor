@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Resource_Monitor 30\n"
 "Report-Msgid-Bugs-To: https://github.com/0ry0n/Resource_Monitor/issues\n"
-"POT-Creation-Date: 2026-12-16 14:46+0000\n"
+"POT-Creation-Date: 2026-12-23 09:32+0000\n"
 "PO-Revision-Date: 2026-11-12 19:19+0100\n"
 "Last-Translator: Resource Monitor contributors\n"
 "Language-Team: Italian\n"
@@ -13,6 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/global.js
+#: Resource_Monitor@Ory0n/prefs/pressure.js
 msgid "CPU"
 msgstr "CPU"
 
@@ -35,7 +36,8 @@ msgstr "Configura come mostrare l’utilizzo della CPU nel pannello"
 
 #: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/disk.js
 #: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/memory.js
-#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/thermal.js
+#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/pressure.js
+#: Resource_Monitor@Ory0n/prefs/thermal.js
 msgid "Show in Panel"
 msgstr "Mostra nel pannello"
 
@@ -45,7 +47,8 @@ msgstr "Mostra l’utilizzo della CPU nel pannello"
 
 #: Resource_Monitor@Ory0n/prefs/cpu.js Resource_Monitor@Ory0n/prefs/disk.js
 #: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/memory.js
-#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/thermal.js
+#: Resource_Monitor@Ory0n/prefs/net.js Resource_Monitor@Ory0n/prefs/pressure.js
+#: Resource_Monitor@Ory0n/prefs/thermal.js
 msgid "Reserved Width"
 msgstr "Larghezza riservata"
 
@@ -149,6 +152,7 @@ msgid "Manage threshold colors for load average"
 msgstr "Gestisci i colori delle soglie per il carico medio"
 
 #: Resource_Monitor@Ory0n/prefs/disk.js
+#: Resource_Monitor@Ory0n/prefs/pressure.js
 msgid "Disk"
 msgstr "Disco"
 
@@ -490,6 +494,11 @@ msgid "RAM"
 msgstr "RAM"
 
 #: Resource_Monitor@Ory0n/prefs/global.js
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Pressure"
+msgstr "Pressione"
+
+#: Resource_Monitor@Ory0n/prefs/global.js
 #: Resource_Monitor@Ory0n/prefs/memory.js
 msgid "Swap"
 msgstr "Swap"
@@ -555,6 +564,7 @@ msgid "Manage threshold colors for GPU usage"
 msgstr "Gestisci i colori delle soglie per l’utilizzo della GPU"
 
 #: Resource_Monitor@Ory0n/prefs/gpu.js Resource_Monitor@Ory0n/prefs/memory.js
+#: Resource_Monitor@Ory0n/prefs/pressure.js
 msgid "Memory"
 msgstr "Memoria"
 
@@ -908,6 +918,98 @@ msgstr "Gestisci i colori delle soglie per il traffico Wi-Fi"
 #: Resource_Monitor@Ory0n/prefs/net.js
 msgid "Manage threshold colors for Ethernet throughput"
 msgstr "Gestisci i colori delle soglie per il traffico Ethernet"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Pressure Preferences"
+msgstr "Preferenze della pressione"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Configure pressure readings for memory, CPU, and disk I/O"
+msgstr "Configura le letture della pressione su memoria, CPU e I/O del disco"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Configure how system pressure is shown in the panel"
+msgstr ""
+"Configura la visualizzazione della pressione sulle risorse nel pannello"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Show system pressure in the panel"
+msgstr "Mostra la pressione sulle risorse nel pannello"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Hide Value Below Threshold"
+msgstr "Nascondi valore sotto soglia"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid ""
+"Show only the icon when no source exceeds a threshold and icons are enabled"
+msgstr ""
+"Mostra solo l’icona se le icone sono attive e nessuna risorsa supera una "
+"soglia"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Measurement"
+msgstr "Misurazione"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Choose the time period used to calculate pressure"
+msgstr "Scegli l’intervallo di tempo usato per calcolare la pressione"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Since Last Refresh"
+msgstr "Dall’ultimo aggiornamento"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "10-Second Average"
+msgstr "Media su 10 secondi"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Reserve a fixed amount of space for the pressure value"
+msgstr "Riserva uno spazio fisso per il valore della pressione"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Choose how many decimal places are shown for pressure"
+msgstr "Scegli quante cifre decimali mostrare per la pressione"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Sources"
+msgstr "Risorse"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid ""
+"Choose which resources to monitor. Leave a prefix empty to show only the "
+"value."
+msgstr ""
+"Scegli quali risorse monitorare. Lascia vuoto il prefisso per mostrare solo "
+"il valore."
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Panel Prefix"
+msgstr "Prefisso nel pannello"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Memory Pressure Colors"
+msgstr "Colori della pressione sulla memoria"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Manage threshold colors for memory pressure"
+msgstr "Gestisci i colori delle soglie per la pressione sulla memoria"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "CPU Pressure Colors"
+msgstr "Colori della pressione sulla CPU"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Manage threshold colors for CPU pressure"
+msgstr "Gestisci i colori delle soglie per la pressione sulla CPU"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Disk Pressure Colors"
+msgstr "Colori della pressione sul disco"
+
+#: Resource_Monitor@Ory0n/prefs/pressure.js
+msgid "Manage threshold colors for disk I/O pressure"
+msgstr "Gestisci i colori delle soglie per la pressione sull’I/O del disco"
 
 #: Resource_Monitor@Ory0n/prefs/thermal.js
 msgid "Temperature"

@@ -53,6 +53,7 @@ import {
 } from '../services/settings.js';
 import {hasVisibleCpuFrequency, hasVisibleThermalCpuTemperature} from '../services/visibility.js';
 import {
+    displayPressure,
     refreshCpuFrequencyValue,
     refreshCpuTemperatureValue,
     refreshDiskSpaceValue,
@@ -321,8 +322,10 @@ export const ResourceMonitor = GObject.registerClass(
                     return;
                 case 'refreshtime':
                     return this._restartTimer();
-                case 'itemsposition':
                 case 'iconsstatus':
+                    syncLayout(this);
+                    return displayPressure(this);
+                case 'itemsposition':
                 case 'iconsposition':
                     return syncLayout(this);
                 case 'secondaryseparatorstyle':

@@ -16,11 +16,18 @@ Check [GNOME Shell compatibility](README.md#compatibility) and install any avail
 | Disk activity or space | Under **Disk**, enable **Show in Panel** for the reading and select **Activity** or **Space** for the device. Try **Show All Devices** if it is missing. Space requires a mount point and shows `--` when it becomes unavailable. |
 | CPU or GPU temperature | Under **Temperature**, enable the reading and select a sensor in **CPU Sensors** or **GPU Sensors**. |
 | GPU usage or memory | Check **GPU → Devices** and **GPU → Diagnostics**. NVIDIA requires `nvidia-smi`. AMD and Intel readings depend on the files the driver exposes in sysfs. |
+| Pressure | Enable **Show in Panel** and at least one source under **Pressure**. The kernel must provide the selected files under `/proc/pressure/`. The indicator shows `--` if no selected source is readable. |
 | Network traffic | Under **Network**, check the Ethernet and Wi-Fi switches. **Auto-Hide Inactive** hides interfaces without an active NetworkManager connection. |
 
 ## Values look different from another monitor
 
 Check the refresh interval and the units used by both monitors. **General → Data Unit Base** switches between decimal (SI) and binary (IEC) units. Check whether **RAM**, **Swap** and **Disk** show how much is used or how much is left. For disk activity, check whether you are looking at one device or a combined value.
+
+## Pressure readings
+
+Pressure shows how often at least one task is waiting for memory (**M**), CPU (**C**) or disk I/O (**D**). In **Pressure → Sources**, edit each prefix or clear it to hide the label. Choose **Since Last Refresh** or **10-Second Average** to set the measurement period.
+
+The panel shows the source that exceeds the most color thresholds. The higher percentage breaks a tie. If only the icon appears, turn off **Hide Value Below Threshold** to keep the value visible. When icons are hidden, the value is always shown.
 
 ## Memory alerts
 
